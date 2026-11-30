@@ -133,6 +133,8 @@ void PhysicsWorld::BeforeContact()
 {
   for (auto& r : registrations_)
   {
+    r.body->calculateDerivedData();
+    
     if (r.collision_sphere)
       r.collision_sphere->calculateInternals();
     else if (r.collision_box)
@@ -210,7 +212,7 @@ cyclone::CollisionData PhysicsWorld::createCollisionData()
   return data;
 }
 
-void PhysicsWorld::Step(const float dt, const bool _integrates)
+void PhysicsWorld::Step(const float dt, const bool _integrates, const bool _resolve)
 {
   if (dt <= 0)
     return;
@@ -234,7 +236,7 @@ void PhysicsWorld::Step(const float dt, const bool _integrates)
   PlanesCollisions(data, coverageComplete);
 
   // Resolve contacts
-  if (data.contactCount > 0)
+  if (_resolve && data.contactCount > 0)
     resolver_.resolveContacts(data.contactArray, data.contactCount, dt);
   
   // if (data.contactCount > 0)

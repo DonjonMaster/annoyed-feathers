@@ -21,8 +21,10 @@ public:
   void RegisterPlane(cyclone::CollisionPlane plane);
   void UnregisterObject(EntityId id);
   cyclone::CollisionData createCollisionData();
-  void Step(float dt, bool _integrates = true);
+  void Step(float dt, bool _integrates = true, bool _resolve = true);
   void Reset();
+  
+  CollisionEventDispatcher& GetEventDispatcher() { return eventDispatcher_; }
   
 private:
   void GameEntitiesCollisions(cyclone::CollisionData& data, bool& coverageComplete);

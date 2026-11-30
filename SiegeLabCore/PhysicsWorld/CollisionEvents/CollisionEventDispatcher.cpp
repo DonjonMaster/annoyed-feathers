@@ -3,17 +3,17 @@
 #include <algorithm>
 
 CollisionEventDispatcher::Token 
-CollisionEventDispatcher::Subscribe(ICollisionListener& listener)
+CollisionEventDispatcher::Subscribe(ICollisionListener& _listener)
 {
   const Token token = nextToken_++;
-  listeners_.push_back({token, &listener, true});
+  listeners_.push_back({token, &_listener, true});
   return token;
 }
 
-bool CollisionEventDispatcher::Unsubscribe(Token token)
+bool CollisionEventDispatcher::Unsubscribe(Token _token)
 {
   // Check if listener is subscribed
-  Entry* entry = FindActive(token);
+  Entry* entry = FindActive(_token);
   if (!entry)
     return false;
   
@@ -27,7 +27,7 @@ bool CollisionEventDispatcher::Unsubscribe(Token token)
 }
 
 void CollisionEventDispatcher::Publish(
-  const std::vector<CollisionEvent>& events)
+  const std::vector<CollisionEvent>& _events)
 {
   // Only subscribed listeners will be notified
   std::vector<Token> tokens;
@@ -44,7 +44,7 @@ void CollisionEventDispatcher::Publish(
   try
   {
     // Check if someone unsubscribe during dispatching of events
-    for (const CollisionEvent& event : events)
+    for (const CollisionEvent& event : _events)
     {
       for (Token token : tokens)
       {

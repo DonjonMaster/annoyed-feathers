@@ -3,6 +3,7 @@
 
 #include "ShotSettings.h"
 #include "SiegeLabCore/Gameplay/Game/Projectiles/Projectile.h"
+#include "SiegeLabCore/PhysicsWorld/CollisionEvents/ICollisionListener.h"
 
 struct TrajectoryPrediction
 {
@@ -11,18 +12,20 @@ struct TrajectoryPrediction
   bool end_with_collision = false;
 };
 
-class TracjectoryPredictorListener : public ICollisionListener
+class TrajectoryPredictorListener : public ICollisionListener
 {
 public:
-  void OnCollision(CollisionEvent event) override;
-
-private:
-  TrajectoryPredictor* m_predictor_;
+  void OnCollision(CollisionEvent _event) override;
+  
+  bool m_has_collided = false;
+  cyclone::Vector3 m_collision_point;
 };
 
 class TrajectoryPredictor
 {
 public:
+  TrajectoryPredictor();
+  void Init();
   TrajectoryPrediction PredictUntilFirstContact(const ShotSettings& _shot_settings);
   
 private:
@@ -30,5 +33,7 @@ private:
   Projectile* MakePredictorProjectile(const ShotSettings& _shot_settings);
   
   TrajectoryPrediction m_prediction;
-  TracjectoryPredictorListener* m_listener_;
+  TrajectoryPredictorListener m_listener;
+  PhysicsWorld& m_physics_world;
+  CollisionEventDispatcher& m_event_dispatcher;
 };

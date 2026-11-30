@@ -8,6 +8,26 @@
 #include "SiegeLabCore/Gameplay/Game/Projectiles/StandardProjectile.h"
 #include "SiegeLabCore/Gameplay/Scene/SceneObjects.h"
 
+void TrajectoryPredictorListener::OnCollision(CollisionEvent _event)
+{
+  if (_event.type == CollisionEventType::Enter)
+  {
+    m_has_collided = true;
+    m_collision_point = _event.point;
+  }
+}
+
+TrajectoryPredictor::TrajectoryPredictor() :
+  m_physics_world(SceneObjects::GetInstance()->GetPhysicsWorld()),
+  m_event_dispatcher(SceneObjects::GetInstance()->GetPhysicsWorld().GetEventDispatcher())
+{
+}
+
+void TrajectoryPredictor::Init()
+{
+  m_event_dispatcher.Subscribe(m_listener);
+}
+
 TrajectoryPrediction TrajectoryPredictor::PredictUntilFirstContact(
   const ShotSettings& _shot_settings)
 {
@@ -25,6 +45,7 @@ TrajectoryPrediction TrajectoryPredictor::PredictUntilFirstContact(
   // Assign a projectile of the same kind for the `predictor_projectile`
   EntityId id;
   id.slot = 999;
+  id.generation = 0;
   
   PhysicsWorld& physics_world = SceneObjects::GetInstance()->GetPhysicsWorld();
   Projectile* predictor_projectile = MakePredictorProjectile(_shot_settings);
@@ -35,13 +56,20 @@ TrajectoryPrediction TrajectoryPredictor::PredictUntilFirstContact(
   
   for (int i = 0; i < MAX_STEPS; ++i)
   {
-    predictor_body.integrate(STEP_DURATION);
     predictor_body.addForce(cyclone::Vector3(0, -9.81, 0));
-    physics_world.Step(STEP_DURATION, true);
+    predictor_body.integrate(STEP_DURATION);
+    physics_world.Step(STEP_DURATION, false, false);
     m_prediction.positions.emplace_back(predictor_body.getPosition());
+    
+    if (m_listener.m_has_collided)
+    {
+      m_prediction.positions.emplace_back(m_listener.m_collision_point);
+      m_listener.m_has_collided = false;
+      break;
+    }
   }
   
-  physics_world.UnregisterObject(id);
+  m_physics_world.UnregisterObject(id);
   
   delete predictor_projectile;
   return m_prediction;
@@ -68,6 +96,7 @@ Projectile* TrajectoryPredictor::MakePredictorProjectile(const ShotSettings& _sh
   }
   
   predictor_projectile->ConfigurePhysics();
+  
   cyclone::RigidBody& predictor_body = predictor_projectile->GetBody();
   
   predictor_body.setAwake(true);

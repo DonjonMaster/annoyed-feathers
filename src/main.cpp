@@ -44,13 +44,14 @@ int main()
   ShotSettings shot_settings = launcher.GetShotSettings();
   
   TrajectoryPredictor trajectory_predictor;
+  trajectory_predictor.Init();
   TrajectoryPrediction prediction = trajectory_predictor.PredictUntilFirstContact(shot_settings);
   int prediction_index = 0;
   
   CameraManager camera_manager;
   OrbitCamera camera;
   
-  camera.target = {2, 1, 1};
+  camera.target = {6, 1, 1};
   
   camera_manager.SetActive(&camera);
   
@@ -79,7 +80,7 @@ int main()
     // draw our texture to the screen
     DrawTexture(wabbit, 400, 200, WHITE);
     
-    DrawCube({2, 1, 1}, 2, 2, 2, WHITE);
+    DrawCube({2, 1, 1}, 2, 2, 2, BLUE);
 
     if (prediction.positions.size() > 0)
     {

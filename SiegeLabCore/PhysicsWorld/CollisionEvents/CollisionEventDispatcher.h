@@ -9,10 +9,10 @@ public:
   // Equivalent of the id system
   using Token = std::uint64_t;
   
-  Token Subscribe(ICollisionListener& listener);
-  bool Unsubscribe(Token token);
+  Token Subscribe(ICollisionListener& _listener);
+  bool Unsubscribe(Token _token);
   
-  void Publish(const std::vector<CollisionEvent>& events);
+  void Publish(const std::vector<CollisionEvent>& _events);
   
 private:
   struct Entry
