@@ -5,10 +5,10 @@
 #include "build/external/raylib-master/src/raylib.h"
 #include <bitset>
 
-enum class InputButton
+enum class InputButton : int
 {
   // Camera
-  kOrbit,
+  kOrbit = 0,
   kYawLeft,
   kYawRight,
   kPitchUp,

@@ -237,8 +237,8 @@ void PhysicsWorld::Step(const float dt, const bool _integrates)
   if (data.contactCount > 0)
     resolver_.resolveContacts(data.contactArray, data.contactCount, dt);
   
-  if (data.contactCount > 0)
-    resolver_.resolveContacts(data.contacts, data.contactCount, dt);
+  // if (data.contactCount > 0)
+  //   resolver_.resolveContacts(data.contacts, data.contactCount, dt);
 
   // Refresh the GameEntities data
   AfterContact();

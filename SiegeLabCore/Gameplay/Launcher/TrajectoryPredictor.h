@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include <optional>
 #include <vector>
 
 #include "ShotSettings.h"
@@ -12,6 +11,15 @@ struct TrajectoryPrediction
   bool end_with_collision = false;
 };
 
+class TracjectoryPredictorListener : public ICollisionListener
+{
+public:
+  void OnCollision(CollisionEvent event) override;
+
+private:
+  TrajectoryPredictor* m_predictor_;
+};
+
 class TrajectoryPredictor
 {
 public:
@@ -22,4 +30,5 @@ private:
   Projectile* MakePredictorProjectile(const ShotSettings& _shot_settings);
   
   TrajectoryPrediction m_prediction;
+  TracjectoryPredictorListener* m_listener_;
 };
