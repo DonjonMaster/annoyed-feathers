@@ -59,6 +59,7 @@ TrajectoryPrediction TrajectoryPredictor::PredictUntilFirstContact(
     predictor_body.addForce(cyclone::Vector3(0, -9.81, 0));
     predictor_body.integrate(STEP_DURATION);
     physics_world.Step(STEP_DURATION, false, false);
+    
     m_prediction.positions.emplace_back(predictor_body.getPosition());
     
     if (m_listener.m_has_collided)

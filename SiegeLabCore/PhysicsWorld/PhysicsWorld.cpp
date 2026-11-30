@@ -236,8 +236,8 @@ void PhysicsWorld::Step(const float dt, const bool _integrates, const bool _reso
   PlanesCollisions(data, coverageComplete);
 
   // Resolve contacts
-  if (_resolve && data.contactCount > 0)
-    resolver_.resolveContacts(data.contactArray, data.contactCount, dt);
+  if (data.contactCount > 0)
+    resolver_.resolveContacts(data.contactArray, data.contactCount, dt, _resolve);
   
   // if (data.contactCount > 0)
   //   resolver_.resolveContacts(data.contacts, data.contactCount, dt);

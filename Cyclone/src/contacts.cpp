@@ -549,7 +549,8 @@ void ContactResolver::setEpsilon(real velocityEpsilon,
 
 void ContactResolver::resolveContacts(Contact* contacts,
                                       unsigned numContacts,
-                                      real duration)
+                                      real duration,
+                                      bool resolve)
 {
   // Make sure we have something to do.
   if (numContacts == 0) return;
@@ -561,11 +562,14 @@ void ContactResolver::resolveContacts(Contact* contacts,
   if (preparedContactObserver_)
     preparedContactObserver_(contacts, numContacts);
 
-  // Resolve the interpenetration problems with the contacts.
-  adjustPositions(contacts, numContacts, duration);
+  if (resolve)
+  {
+    // Resolve the interpenetration problems with the contacts.
+    adjustPositions(contacts, numContacts, duration);
 
-  // Resolve the velocity problems with the contacts.
-  adjustVelocities(contacts, numContacts, duration);
+    // Resolve the velocity problems with the contacts.
+    adjustVelocities(contacts, numContacts, duration);
+  }
 }
 
 void ContactResolver::prepareContacts(Contact* contacts,

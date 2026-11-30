@@ -406,10 +406,14 @@ namespace cyclone
      *
      * @param duration The duration of the previous integration step.
      * This is used to compensate for forces applied.
+     * 
+     * @param resolve If the positions and velocities need to be resolved
+     * on a contact
      */
     void resolveContacts(Contact* contactArray,
                          unsigned numContacts,
-                         real duration);
+                         real duration,
+                         bool resolve = true);
 
   protected:
     /**
