@@ -5,36 +5,43 @@
 #include "ObjectPool.h"
 #include "SiegeLabCore/Gameplay/Game/GameEntity.h"
 
+class GameController;
+
 class SceneObjects
 {
 public:
   template<typename T, typename... Args>
-  EntityId CreateEntity(Args&&... args)
-  {
-    const EntityId id = pool_.Create<T>(std::forward<Args>(args)...);
-    
-    GameEntity* game_entity = Get(id);
-    game_entity->m_id_ = id;
-    game_entity->ConfigurePhysics();
-    game_entity->RegisterPhysics(world);
-    
-    return id;
-  }
+  EntityId CreateEntity(Args&&... _args);
   
   // Get a GameEntity from an EntityId
-  GameEntity* Get(EntityId id);
+  GameEntity* Get(EntityId _id);
 
   // Request remove of an entity with corresponding EntityId
-  void RequestRemove(EntityId id);
+  void RequestRemove(EntityId _id);
 
   // Flush removals from pool
   void FlushRemovals();
   
-  PhysicsWorld& GetPhysicsWorld() { return world; }
-  std::vector<GameEntity*>& GetGameEntities() { return pool_.GetObjects(); }
+  std::vector<GameEntity*>& GetGameEntities() { return m_pool.GetObjects(); }
   
 private:
-  ObjectPool<GameEntity, 32> pool_;
-  std::vector<EntityId> removals_;
-  PhysicsWorld world;
+  ObjectPool<GameEntity, 32> m_pool;
+  std::vector<EntityId> m_removals;
 };
+
+#include "SiegeLabCore/Gameplay/Game/GameController.h"
+
+template <typename T, typename ... Args>
+EntityId SceneObjects::CreateEntity(Args&&... _args)
+{
+  const EntityId id = m_pool.Create<T>(std::forward<Args>(_args)...);
+    
+  PhysicsWorld& pw = GameController::GetInstance()->GetPhysicsWorld();
+    
+  GameEntity* game_entity = Get(id);
+  game_entity->m_id_ = id;
+  game_entity->ConfigurePhysics();
+  game_entity->RegisterPhysics(pw);
+    
+  return id;
+}

@@ -53,6 +53,7 @@ void GameController::FixedTick(const float _dt)
   DrawGrid(60, 1.f);
   
   // Draw all game entities in the scene
+  m_scene_objects.Draw();
   for (auto& game_entity : m_scene_objects.GetGameEntities())
   {
     if (!game_entity)

@@ -6,19 +6,25 @@ EntityId ObjectPool<T, Capacity>::Create(Args&&... args)
 {
   for (int i = 0; i < Capacity; ++i)
   {
-    if (!m_is_occupied[i])
+    if (
+      !m_objects[i] ||
+      !m_objects[i]->is_occupied
+    )
     {
       // Make new object
-      T* object = new U(std::forward<Args>(args)...);
-      m_objects[i] = object;
+      Object<T>* object(new U(std::forward<Args>(args)...));
       
-      // Define `i` slot as occupied
-      m_is_occupied[i] = true;
+      // If and old object exists at index, transfer generation
+      if (Object<T>* old_object = m_objects[i])
+        object = old_object->generation;
       
       // Define a new EntityId
       EntityId id;
       id.slot = i;
-      id.generation = m_generations[i];
+      id.generation = object->generation;
+      
+      // Set final object in m_objects
+      m_objects[i] = object;
       
       return id;
     }
@@ -28,23 +34,29 @@ EntityId ObjectPool<T, Capacity>::Create(Args&&... args)
 }
 
 template<typename T, int Capacity>
-T* ObjectPool<T, Capacity>::Get(EntityId id)
+T* ObjectPool<T, Capacity>::Get(EntityId _id)
 {
-  T* object = m_objects[id.slot];
-  if (id.generation == m_generations[id.slot])
+  Object<T*> object = m_objects[_id.slot]; 
+  if (_id.generation == object.generation)
     return object;
   return nullptr;
 }
 
 template <typename T, int Capacity>
-void ObjectPool<T, Capacity>::Destroy(EntityId id)
+std::vector<T*>& ObjectPool<T, Capacity>::GetObjects()
 {
-  if (!m_is_occupied[id.slot])
-    return;
-    
-  delete m_objects[id.slot];
-  m_is_occupied[id.slot] = false;
-  ++m_generations[id.slot];
+}
+
+template <typename T, int Capacity>
+void ObjectPool<T, Capacity>::Destroy(EntityId _id)
+{
+  Object<T*> object = m_objects[_id.slot];
+  if (object.is_occupied)
+  {
+    object.is_occupied = false;
+    ++object.generation;
+    delete object.object;
+  }
 }
 
 template <typename T, int Capacity>
@@ -52,11 +64,8 @@ void ObjectPool<T, Capacity>::Clear()
 {
   for (int i = 0; i < Capacity; ++i)
   {
-    if (m_is_occupied[i])
-    {
-      EntityId id;
-      id.slot = i;
-      Destroy(id);
-    }
+    EntityId id;
+    id.slot = i;
+    Destroy(id);
   }
 }

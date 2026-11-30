@@ -3,6 +3,7 @@
 #include "SiegeLabCore/Gameplay/Camera/OrbitCamera.h"
 #include "SiegeLabCore/Gameplay/Launcher/Launcher.h"
 #include "SiegeLabCore/Gameplay/Scene/SceneObjects.h"
+#include "SiegeLabCore/PhysicsWorld/PhysicsWorld.h"
 
 class GameController
 {
@@ -20,7 +21,7 @@ public:
   // Get PhysicsWorld instance of the game
   PhysicsWorld& GetPhysicsWorld()
   {
-    return m_scene_objects.GetPhysicsWorld();
+    return m_physics_world;
   }
   
 private:
@@ -35,6 +36,9 @@ private:
   
   // Contains all objects of the scene
   SceneObjects m_scene_objects;
+  
+  // Handle objects physics in the world
+  PhysicsWorld m_physics_world;
   
   // Manage player's inputs
   InputController m_input_controller;
