@@ -22,7 +22,8 @@ public:
   // Flush removals from pool
   void FlushRemovals();
   
-  std::vector<GameEntity*>& GetGameEntities() { return m_pool.GetObjects(); }
+  // Draw all game entities from the pool
+  void Draw();
   
 private:
   ObjectPool<GameEntity, 32> m_pool;

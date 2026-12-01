@@ -30,3 +30,10 @@ void SceneObjects::FlushRemovals()
   }
   m_removals.clear();
 }
+
+void SceneObjects::Draw()
+{
+  for (const auto object : m_pool.GetObjects())
+    if (object)
+      object->object->Draw();
+}

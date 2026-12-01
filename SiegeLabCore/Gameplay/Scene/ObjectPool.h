@@ -35,7 +35,7 @@ public:
   T* Get(EntityId _id);
 
   // Get all objects in the pool
-  std::vector<T*>& GetObjects();
+  std::vector<Object<T>*>& GetObjects();
   
   // Destroy an object from requested ID
   void Destroy(EntityId _id);

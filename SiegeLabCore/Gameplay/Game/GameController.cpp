@@ -38,7 +38,7 @@ void GameController::ProcessInput()
 
 void GameController::FixedTick(const float _dt)
 {
-  m_scene_objects.GetPhysicsWorld().Step(_dt);
+  m_physics_world.Step(_dt);
   m_orbit_camera.Update(m_input_snapshot, _dt);
   
   m_launcher.Aim(m_input_snapshot);
@@ -52,15 +52,8 @@ void GameController::FixedTick(const float _dt)
   
   DrawGrid(60, 1.f);
   
-  // Draw all game entities in the scene
   m_scene_objects.Draw();
-  for (auto& game_entity : m_scene_objects.GetGameEntities())
-  {
-    if (!game_entity)
-      break;
-    game_entity->Draw();
-  }
-  
+
   // Draw launcher with its shot settings
   const cyclone::Vector3 o = m_shot_settings.origin;
   const cyclone::Vector3 s = o - (m_shot_settings.direction * 0.5f);

@@ -6,25 +6,34 @@ EntityId ObjectPool<T, Capacity>::Create(Args&&... args)
 {
   for (int i = 0; i < Capacity; ++i)
   {
-    if (
-      !m_objects[i] ||
-      !m_objects[i]->is_occupied
-    )
+    auto* slot = m_objects[i];
+    
+    if (!slot || !slot->is_occupied)
     {
       // Make new object
-      Object<T>* object(new U(std::forward<Args>(args)...));
+      T* object(new U(std::forward<Args>(args)...));
       
-      // If and old object exists at index, transfer generation
-      if (Object<T>* old_object = m_objects[i])
-        object = old_object->generation;
+      // If slot is nothing, make a new object
+      if (!slot)
+      {
+        slot = new Object<T>(object);
+        m_objects[i] = slot;
+      }
+      
+      // If was already something, simply update the values
+      else
+      {
+        slot->object = object;
+        slot->is_occupied = true;
+      }
       
       // Define a new EntityId
       EntityId id;
       id.slot = i;
-      id.generation = object->generation;
+      id.generation = slot ? slot->generation : 0;
       
       // Set final object in m_objects
-      m_objects[i] = object;
+      slot->object = object;
       
       return id;
     }
@@ -36,27 +45,46 @@ EntityId ObjectPool<T, Capacity>::Create(Args&&... args)
 template<typename T, int Capacity>
 T* ObjectPool<T, Capacity>::Get(EntityId _id)
 {
-  Object<T*> object = m_objects[_id.slot]; 
-  if (_id.generation == object.generation)
-    return object;
-  return nullptr;
+  if (_id.slot < 0 || _id.slot >= Capacity)
+    return nullptr;
+  
+  auto* slot = m_objects[_id.slot];
+  
+  if (
+    !slot ||
+    !slot->is_occupied ||
+    slot->generation != _id.generation
+  )
+    return nullptr;
+
+  return slot->object;
 }
 
 template <typename T, int Capacity>
-std::vector<T*>& ObjectPool<T, Capacity>::GetObjects()
+std::vector<Object<T>*>& ObjectPool<T, Capacity>::GetObjects()
 {
+  return m_objects;
 }
 
 template <typename T, int Capacity>
 void ObjectPool<T, Capacity>::Destroy(EntityId _id)
 {
-  Object<T*> object = m_objects[_id.slot];
-  if (object.is_occupied)
-  {
-    object.is_occupied = false;
-    ++object.generation;
-    delete object.object;
-  }
+  if (_id.slot < 0 || _id.slot >= Capacity)
+    return;
+    
+  auto slot = m_objects[_id.slot];
+  
+  if (
+    !slot ||  
+    !slot && slot->is_occupied ||
+    slot->generation != _id.generation
+  )
+    return;
+    
+  delete slot->object;
+  slot->object = nullptr;
+  slot->is_occupied = false;
+  ++slot->generation;
 }
 
 template <typename T, int Capacity>
@@ -66,6 +94,7 @@ void ObjectPool<T, Capacity>::Clear()
   {
     EntityId id;
     id.slot = i;
+    id.generation = m_objects[i]->generation;
     Destroy(id);
   }
 }
