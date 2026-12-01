@@ -11,7 +11,8 @@ namespace
 }
 
 std::vector<CollisionEvent> CollisionEventGenerator::Generate(
-  const std::vector<ContactSnapshot>& snapshots, bool coverageComplete)
+  const std::vector<ContactSnapshot>& snapshots, bool coverageComplete,
+  const std::uint64_t stepIndex)
 {
   std::vector<CollisionEvent> events;
   
@@ -60,7 +61,7 @@ std::vector<CollisionEvent> CollisionEventGenerator::Generate(
       {
         state.active = true;
         state.quietFrames = 0;
-        events.push_back(MakeEvent(CollisionEventType::Enter, state));
+        events.push_back(MakeEvent(CollisionEventType::Enter, state, stepIndex));
       }
       continue;
     }
@@ -71,7 +72,7 @@ std::vector<CollisionEvent> CollisionEventGenerator::Generate(
       // Check if collision can be exited
       if (state.quietFrames >= kQuietFramesToExit)
       {
-        events.push_back(MakeEvent(CollisionEventType::Exit, state));
+        events.push_back(MakeEvent(CollisionEventType::Exit, state, stepIndex));
         state.active = false;
         state.quietFrames = 0;
         state.missingFrames = 0;
@@ -96,7 +97,7 @@ std::vector<CollisionEvent> CollisionEventGenerator::Generate(
       // If a pair is still in collision, interrupts it
       if (state.missingFrames >= kMissingFramesToExit)
       {
-        events.push_back(MakeEvent(CollisionEventType::Exit, state));
+        events.push_back(MakeEvent(CollisionEventType::Exit, state, stepIndex));
         state.active = false;
         state.quietFrames = 0;
         state.missingFrames = 0;
@@ -124,7 +125,7 @@ void CollisionEventGenerator::RemoveEndpoint(CollisionEndpoint endpoint)
 }
 
 CollisionEvent CollisionEventGenerator::MakeEvent(CollisionEventType type,
-  const CollisionPairState& state)
+  const CollisionPairState& state, const std::uint64_t stepIndex)
 {
   return {
     type,
@@ -132,6 +133,9 @@ CollisionEvent CollisionEventGenerator::MakeEvent(CollisionEventType type,
     state.lastContact.b.entity,
     state.lastContact.point,
     state.lastContact.normal,
-    state.lastContact.closingSpeed
+    state.lastContact.closingSpeed,
+    stepIndex,
+    state.lastContact.a,
+    state.lastContact.b
   };
 }

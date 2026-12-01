@@ -92,12 +92,21 @@ if(BUILD_TESTING)
     FetchContent_MakeAvailable(googletest)
 
     add_executable(SiegeLabTests SiegeLabTests/test.cpp)
-    target_link_libraries(SiegeLabTests PRIVATE SiegeLabCore GTest::gtest_main)
+    add_executable(SiegeLabPhysicsWorldTests SiegeLabTests/PhysicsWorldTests.cpp)
     add_executable(SiegeLabEntitiesTests SiegeLabTests/EntitiesTest.cpp)
-    target_link_libraries(SiegeLabEntitiesTests PRIVATE SiegeLabCore GTest::gtest_main)
     add_executable(SiegeLabLauncherTests SiegeLabTests/LauncherTests.cpp)
-    target_link_libraries(SiegeLabLauncherTests PRIVATE SiegeLabCore GTest::gtest_main)
+
+    foreach(test_target IN ITEMS
+            SiegeLabTests
+            SiegeLabPhysicsWorldTests
+            SiegeLabEntitiesTests
+            SiegeLabLauncherTests)
+        target_link_libraries(${test_target} PRIVATE SiegeLabCore GTest::gtest_main)
+    endforeach()
 
     include(GoogleTest)
     gtest_discover_tests(SiegeLabTests)
+    gtest_discover_tests(SiegeLabPhysicsWorldTests)
+    gtest_discover_tests(SiegeLabEntitiesTests)
+    gtest_discover_tests(SiegeLabLauncherTests)
 endif()

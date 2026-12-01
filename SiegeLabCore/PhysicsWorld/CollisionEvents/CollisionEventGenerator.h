@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <cstdint>
 #include <map>
 #include <vector>
 
@@ -10,7 +11,8 @@ class CollisionEventGenerator
 public:
   std::vector<CollisionEvent> Generate(
     const std::vector<ContactSnapshot>& snapshots,
-    bool coverageComplete);
+    bool coverageComplete,
+    std::uint64_t stepIndex = 0);
   
   void Reset();
   
@@ -22,7 +24,8 @@ private:
   
   static CollisionEvent MakeEvent(
     CollisionEventType type,
-    const CollisionPairState& state);
+    const CollisionPairState& state,
+    std::uint64_t stepIndex);
   
   StateMap states_;
 };

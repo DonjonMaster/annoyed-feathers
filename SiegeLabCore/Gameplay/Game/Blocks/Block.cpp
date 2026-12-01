@@ -25,5 +25,5 @@ void Block::Draw()
 {
   const cyclone::Vector3 p = body_.getPosition();
   const cyclone::Vector3 s = box_.halfSize;
-  DrawCube(Vector3(p.x, p.y, p.z), s.x, s.y, s.z, WHITE);
+  DrawCube(Vector3(p.x, p.y, p.z), 2.0f * s.x, 2.0f * s.y, 2.0f * s.z, WHITE);
 }
