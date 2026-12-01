@@ -1,5 +1,7 @@
 ﻿#include "PhysicsWorld.h"
 
+#include <raylib.h>
+
 PhysicsWorld::PhysicsWorld()
 {
   resolver_.setPreparedContactObserver([this](const cyclone::Contact* contacts, unsigned count)
@@ -147,7 +149,9 @@ void PhysicsWorld::Integrate(float dt)
   for (auto& r : registrations_)
   {
     if (r.body && r.body->getInverseMass() > 0)
+    {
       r.body->integrate(dt);
+    }
   }
 }
 

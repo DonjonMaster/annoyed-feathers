@@ -16,6 +16,8 @@ by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit h
 #include "SiegeLabCore/Gameplay/Game/GameController.h"
 #include "SiegeLabCore/Gameplay/Game/Blocks/Block.h"
 #include "SiegeLabCore/Gameplay/Game/Blocks/CubeBlock.h"
+#include "SiegeLabCore/Gameplay/Game/Blocks/PillarBlock.h"
+#include "SiegeLabCore/Gameplay/Game/Projectiles/StandardProjectile.h"
 #include "SiegeLabCore/Gameplay/Launcher/Launcher.h"
 #include "SiegeLabCore/Gameplay/Launcher/TrajectoryPredictor.h"
 #include "SiegeLabCore/Gameplay/Scene/SceneObjects.h"
@@ -23,7 +25,9 @@ by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit h
 int main()
 {
   SceneObjects* scene_objects = SceneObjects::GetInstance();
-  scene_objects->CreateEntity<CubeBlock>(cyclone::Vector3(4, 0, 0));
+  scene_objects->CreateEntity<PillarBlock>(cyclone::Vector3(4, 1.5, 0));
+  scene_objects->CreateEntity<CubeBlock>(cyclone::Vector3(4, 30, 0));
+  //scene_objects->CreateEntity<StandardProjectile>();
   
   GameController game_controller;
   game_controller.Run();
@@ -66,6 +70,8 @@ int main()
     
     camera_manager.GetCamera().Update(inputs, dt);
     
+    scene_objects->GetPhysicsWorld().Step(dt, true, true);
+    
     // drawing
     BeginDrawing();
 
@@ -98,10 +104,12 @@ int main()
       prediction_index = (++prediction_index) % prediction.positions.size();
     }
     
+    
     auto game_entities = scene_objects->GetGameEntities();
     for (auto& game_entity : game_entities)
       if (game_entity)
         game_entity->Draw();
+    
     
     EndMode3D();
     

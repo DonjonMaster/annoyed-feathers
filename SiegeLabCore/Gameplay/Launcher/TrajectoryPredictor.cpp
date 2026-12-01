@@ -56,7 +56,7 @@ TrajectoryPrediction TrajectoryPredictor::PredictUntilFirstContact(
   
   for (int i = 0; i < MAX_STEPS; ++i)
   {
-    predictor_body.addForce(cyclone::Vector3(0, -9.81, 0));
+    predictor_body.setAcceleration(cyclone::Vector3(0, -9.81, 0));
     predictor_body.integrate(STEP_DURATION);
     physics_world.Step(STEP_DURATION, false, false);
     
