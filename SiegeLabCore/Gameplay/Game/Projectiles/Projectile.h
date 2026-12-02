@@ -8,8 +8,8 @@ class Projectile : public GameEntity
 public:
   Projectile(ProjectilePhysicsSettings _physics_settings);
   
-  void Fire(ShotSettings settings);
-  void RegisterPhysics(PhysicsWorld& world) override;
+  void Fire(ShotSettings _settings);
+  void RegisterPhysics(PhysicsWorld& _world) override;
   void Draw() override {}
   
   // Get physics settings

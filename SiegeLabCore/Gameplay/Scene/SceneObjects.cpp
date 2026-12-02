@@ -1,32 +1,39 @@
 ﻿#include "SceneObjects.h"
 
-SceneObjects* SceneObjects::m_instance = nullptr;
-
-GameEntity* SceneObjects::Get(const EntityId id)
+GameEntity* SceneObjects::Get(const EntityId _id)
 {
-  return pool_.Get(id);
+  return m_pool.Get(_id);
 }
 
-void SceneObjects::RequestRemove(EntityId id)
+void SceneObjects::RequestRemove(EntityId _id)
 {
-  for (auto removal : removals_)
+  for (auto removal : m_removals)
     if (
-      id.slot == removal.slot &&
-      id.generation == removal.generation
+      _id.slot == removal.slot &&
+      _id.generation == removal.generation
     )
       return;
-  removals_.push_back(id);
+  m_removals.push_back(_id);
 }
 
 void SceneObjects::FlushRemovals()
 {
-  for (EntityId id : removals_)
+  PhysicsWorld& pw = GameController::GetInstance()->GetPhysicsWorld();
+  
+  for (EntityId id : m_removals)
   {
     if (GameEntity* entity = Get(id))
     {
-      world.UnregisterObject(id);
-      pool_.Destroy(id);
+      pw.UnregisterObject(id);
+      m_pool.Destroy(id);
     }
   }
-  removals_.clear();
+  m_removals.clear();
+}
+
+void SceneObjects::Draw()
+{
+  for (const auto object : m_pool.GetObjects())
+    if (object)
+      object->object->Draw();
 }

@@ -1,8 +1,9 @@
 ﻿#include "TrajectoryPredictor.h"
 
 #include <iostream>
-#include <raymath.h>
+#include <raylib.h>
 
+#include "SiegeLabCore/Gameplay/Game/GameController.h"
 #include "SiegeLabCore/Gameplay/Game/Projectiles/HeavyProjectile.h"
 #include "SiegeLabCore/Gameplay/Game/Projectiles/Projectile.h"
 #include "SiegeLabCore/Gameplay/Game/Projectiles/StandardProjectile.h"
@@ -15,11 +16,6 @@ void TrajectoryPredictorListener::OnCollision(CollisionEvent _event)
     m_has_collided = true;
     m_collision_point = _event.point;
   }
-}
-
-TrajectoryPredictor::TrajectoryPredictor() :
-  TrajectoryPredictor(SceneObjects::GetInstance()->GetPhysicsWorld())
-{
 }
 
 TrajectoryPredictor::TrajectoryPredictor(PhysicsWorld& _physics_world) :

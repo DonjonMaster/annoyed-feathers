@@ -1,11 +1,12 @@
 ﻿#include "GameController.h"
 
-#include <algorithm>
+#include <raylib.h>
 
-#include "build/external/raylib-master/src/raylib.h"
-#include "SiegeLabCore/Gameplay/Input/InputController.h"
-#include "SiegeLabCore/Gameplay/Scene/SceneObjects.h"
+#include "Blocks/CubeBlock.h"
+#include "SiegeLabCore/Gameplay/Camera/CameraManager.h"
+#include "SiegeLabCore/Gameplay/Camera/OrbitCamera.h"
 
+GameController* GameController::m_instance = nullptr;
 namespace 
 {
   const float kFixedDt = 1.0f / 60.0f;
@@ -21,16 +22,20 @@ void GameController::Run()
   while (!WindowShouldClose())
   {
     const float dt = std::ranges::min(GetFrameTime(), kMaxFrameDt);
-    const InputSnapshot inputs = m_input_controller.capture();
     
     ProcessInput();
+    
     accumulator += dt;
     
+    // Update game's simulation
     while (accumulator >= kFixedDt)
     {
       FixedTick(kFixedDt);
       accumulator -= kFixedDt;
     }
+    
+    // Once simulation is completely updated, render everything
+    Render();
   }
   
   Destroy();
@@ -38,7 +43,7 @@ void GameController::Run()
 
 void GameController::Init()
 {
-  m_scene_objects = SceneObjects::GetInstance();
+  m_camera_manager.SetActive(&m_orbit_camera);
 }
 
 void GameController::Destroy()
@@ -47,12 +52,52 @@ void GameController::Destroy()
 
 void GameController::ProcessInput()
 {
+  m_input_snapshot = m_input_controller.Capture();
 }
 
-void GameController::FixedTick(const float dt)
+void GameController::FixedTick(const float _dt)
 {
-  m_scene_objects->GetPhysicsWorld().Step(dt, true, true);
-  m_scene_objects->FlushRemovals();
+  m_scene_objects.FlushRemovals();
+  m_physics_world.Step(_dt);
+  m_orbit_camera.Update(m_input_snapshot, _dt);
+  
+  m_launcher.Aim(m_input_snapshot);
+  m_shot_settings = m_launcher.GetShotSettings();
+  m_shot_prediction = m_trajectory_predictor.PredictUntilFirstContact(m_shot_settings);
+}
+
+void GameController::Render()
+{
+  BeginDrawing();
+  
+  ClearBackground(Color(105, 206, 235));
+  
+  BeginMode3D(m_orbit_camera);
+  
+  DrawGrid(60, 1.f);
+  
+  m_scene_objects.Draw();
+
+  // Draw launcher with its shot settings
+  const cyclone::Vector3 o = m_shot_settings.origin;
+  
+  DrawCylinderEx(
+    Vector3(0, 0.25, 0), Vector3(o.x, o.y, o.z),
+    0.35f, 0.4f, 24, BLACK);
+  
+  if (m_shot_prediction.positions.size() > 1)
+  {
+    for (int i = 0; i < m_shot_prediction.positions.size() - 2; ++i)
+    {
+      cyclone::Vector3 s = m_shot_prediction.positions[i];
+      cyclone::Vector3 e = m_shot_prediction.positions[i + 1];
+      DrawLine3D(Vector3(s.x, s.y, s.z), Vector3(e.x, e.y, e.z), RED);
+    }
+  }
+  
+  EndMode3D();
+  
+  EndDrawing();
 }
 
 void GameController::Restart()

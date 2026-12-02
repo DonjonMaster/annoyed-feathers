@@ -11,31 +11,31 @@
 void Launcher::Aim(const InputSnapshot& _input)
 {
   int yaw_direction = 0;
-  if (_input.isDown(InputButton::kLauncherLeft)) yaw_direction -= 1;
-  if (_input.isDown(InputButton::kLauncherRight)) yaw_direction += 1;
+  if (_input.IsDown(InputButton::kLauncherLeft)) yaw_direction -= 1;
+  if (_input.IsDown(InputButton::kLauncherRight)) yaw_direction += 1;
 
   int pitch_direction = 0;
-  if (_input.isDown(InputButton::kLauncherUp)) pitch_direction += 1;
-  if (_input.isDown(InputButton::kLauncherDown)) pitch_direction -= 1;
+  if (_input.IsDown(InputButton::kLauncherUp)) pitch_direction += 1;
+  if (_input.IsDown(InputButton::kLauncherDown)) pitch_direction -= 1;
 
   int delta_speed = 0;
-  if (_input.isDown(InputButton::kLauncherSpeedUp)) delta_speed += 1;
-  if (_input.isDown(InputButton::kLauncherSpeedDown)) delta_speed -= 1;
+  if (_input.IsDown(InputButton::kLauncherSpeedUp)) delta_speed += 1;
+  if (_input.IsDown(InputButton::kLauncherSpeedDown)) delta_speed -= 1;
 
   // Apply new values if necessary
   if (yaw_direction != 0)
-    SetYaw(m_yaw + static_cast<float>(m_speed * yaw_direction));
+    SetYaw(m_yaw + yaw_direction);
 
   if (pitch_direction != 0)
-    SetPitch(m_pitch + static_cast<float>(m_speed * pitch_direction));
+    SetPitch(m_pitch + pitch_direction);
 
   if (delta_speed != 0)
     SetSpeed(m_speed + delta_speed);
 
   // Change kind if an input is pressed
-  if (_input.isDown(InputButton::kLauncherSelectKindStandard))
+  if (_input.IsPressed(InputButton::kLauncherSelectKindStandard))
     m_physics_settings = StandardProjectile().GetPhysicsSettings();
-  if (_input.isDown(InputButton::kLauncherSelectKindHeavy))
+  if (_input.IsPressed(InputButton::kLauncherSelectKindHeavy))
     m_physics_settings = HeavyProjectile().GetPhysicsSettings();
 }
 
@@ -56,7 +56,7 @@ ShotSettings Launcher::GetShotSettings() const
 
   // Make shot settings :)
   ShotSettings shot_settings;
-  shot_settings.origin = {0, 0, 0};
+  shot_settings.origin = direction * 1.25f + cyclone::Vector3(0, 0.65, 0);
   shot_settings.velocity = direction * m_speed;
   shot_settings.physics_settings = m_physics_settings;
 

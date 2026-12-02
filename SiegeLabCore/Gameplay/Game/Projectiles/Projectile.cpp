@@ -6,12 +6,12 @@ Projectile::Projectile(ProjectilePhysicsSettings _physics_settings) : m_physics_
   m_sphere.offset = cyclone::Matrix4();
 }
 
-void Projectile::Fire(ShotSettings settings)
+void Projectile::Fire(ShotSettings _settings)
 {
-  // TODO : Define the new body_ parameters based on settings
+  // TODO : Define the new body parameters based on settings
 }
 
-void Projectile::RegisterPhysics(PhysicsWorld& world)
+void Projectile::RegisterPhysics(PhysicsWorld& _world)
 {
-  world.RegisterSphere(id_, body_, m_sphere);
+  _world.RegisterSphere(m_id_, m_body_, m_sphere);
 }
