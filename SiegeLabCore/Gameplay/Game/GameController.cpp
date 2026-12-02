@@ -22,15 +22,20 @@ void GameController::Run()
   while (!WindowShouldClose())
   {
     const float dt = std::ranges::min(GetFrameTime(), kMaxFrameDt);
-
+    
     ProcessInput();
+    
     accumulator += dt;
     
+    // Update game's simulation
     while (accumulator >= kFixedDt)
     {
       FixedTick(kFixedDt);
       accumulator -= kFixedDt;
     }
+    
+    // Once simulation is completely updated, render everything
+    Render();
   }
   
   Destroy();
@@ -58,7 +63,11 @@ void GameController::FixedTick(const float _dt)
   
   m_launcher.Aim(m_input_snapshot);
   m_shot_settings = m_launcher.GetShotSettings();
-  
+  m_shot_prediction = m_trajectory_predictor.PredictUntilFirstContact(m_shot_settings);
+}
+
+void GameController::Render()
+{
   BeginDrawing();
   
   ClearBackground(Color(105, 206, 235));
@@ -71,17 +80,20 @@ void GameController::FixedTick(const float _dt)
 
   // Draw launcher with its shot settings
   const cyclone::Vector3 o = m_shot_settings.origin;
-  const cyclone::Vector3 s = o - (m_shot_settings.direction * 0.5f);
-  const cyclone::Vector3 e = o + (m_shot_settings.direction * 1.25f);
   
-  DrawCylinder(Vector3(o.x, o.y, o.z),
-    0.75f, 0.75f, 0.05f, 24, BLACK);
-  
-  DrawCylinder(Vector3(o.x, o.y + 0.05f, o.z),
-    0.15f, 0.15f, 0.75f, 24, DARKGRAY);
-  
-  DrawCylinderEx(Vector3(s.x, s.y + 0.65f, s.z), Vector3(e.x, e.y + 0.65f, e.z),
+  DrawCylinderEx(
+    Vector3(0, 0.25, 0), Vector3(o.x, o.y, o.z),
     0.35f, 0.4f, 24, BLACK);
+  
+  if (m_shot_prediction.positions.size() > 1)
+  {
+    for (int i = 0; i < m_shot_prediction.positions.size() - 2; ++i)
+    {
+      cyclone::Vector3 s = m_shot_prediction.positions[i];
+      cyclone::Vector3 e = m_shot_prediction.positions[i + 1];
+      DrawLine3D(Vector3(s.x, s.y, s.z), Vector3(e.x, e.y, e.z), RED);
+    }
+  }
   
   EndMode3D();
   

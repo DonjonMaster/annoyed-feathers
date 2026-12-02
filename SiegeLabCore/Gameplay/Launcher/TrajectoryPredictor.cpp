@@ -18,11 +18,6 @@ void TrajectoryPredictorListener::OnCollision(CollisionEvent _event)
   }
 }
 
-TrajectoryPredictor::TrajectoryPredictor() :
-  TrajectoryPredictor(GameController::GetInstance()->GetPhysicsWorld())
-{
-}
-
 TrajectoryPredictor::TrajectoryPredictor(PhysicsWorld& _physics_world) :
   m_physics_world(_physics_world),
   m_event_dispatcher(_physics_world.GetEventDispatcher()),

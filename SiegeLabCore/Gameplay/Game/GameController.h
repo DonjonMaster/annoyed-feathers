@@ -5,18 +5,21 @@
 #include "SiegeLabCore/Gameplay/Scene/SceneObjects.h"
 #include "SiegeLabCore/PhysicsWorld/PhysicsWorld.h"
 #include "SiegeLabCore/Gameplay/Input/InputController.h"
+#include "SiegeLabCore/Gameplay/Launcher/TrajectoryPredictor.h"
 #include "SiegeLabCore/Gameplay/Scene/SceneObjects.h"
 
 class GameController
 {
 public:
+  GameController() : m_trajectory_predictor(m_physics_world) {}
+  
   void Run();
 
   // Get the controller instance of the game
   static GameController* GetInstance()
   {
     if (!m_instance)
-      m_instance = new GameController;
+      m_instance = new GameController();
     return m_instance;
   }
   
@@ -31,6 +34,7 @@ private:
   void Destroy();
   void ProcessInput();
   void FixedTick(float _dt);
+  void Render();
   void Restart();
   
   // Static instance of the game controller
@@ -53,4 +57,6 @@ private:
   // Launcher goes pew!
   Launcher m_launcher;
   ShotSettings m_shot_settings;
+  TrajectoryPredictor m_trajectory_predictor;
+  TrajectoryPrediction m_shot_prediction;
 };

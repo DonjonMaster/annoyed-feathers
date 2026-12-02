@@ -9,8 +9,8 @@ int main()
   InitWindow(1600, 900, "Annoyed Feathers");
   SearchAndSetResourceDir("resources");
   
-  GameController game_controller;
-  game_controller.Run();
+  GameController* game_controller = GameController::GetInstance();
+  game_controller->Run();
   
   CloseWindow();
   return 0;

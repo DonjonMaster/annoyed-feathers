@@ -26,7 +26,6 @@ public:
 class TrajectoryPredictor
 {
 public:
-  TrajectoryPredictor();
   TrajectoryPredictor(PhysicsWorld& _physics_world);
   ~TrajectoryPredictor();
   
