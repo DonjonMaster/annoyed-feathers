@@ -4,6 +4,8 @@
 #include "SiegeLabCore/Gameplay/Launcher/Launcher.h"
 #include "SiegeLabCore/Gameplay/Scene/SceneObjects.h"
 #include "SiegeLabCore/PhysicsWorld/PhysicsWorld.h"
+#include "SiegeLabCore/Gameplay/Input/InputController.h"
+#include "SiegeLabCore/Gameplay/Scene/SceneObjects.h"
 
 class GameController
 {

@@ -1,6 +1,6 @@
 ﻿#include "Projectile.h"
 
-Projectile::Projectile()
+Projectile::Projectile(ProjectilePhysicsSettings _physics_settings) : m_physics_settings(_physics_settings)
 {
   sphere_.body = &GetBody();
   sphere_.offset = cyclone::Matrix4();

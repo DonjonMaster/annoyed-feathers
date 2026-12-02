@@ -5,6 +5,10 @@
 
 #include <raymath.h>
 
+#include "core.h"
+#include "SiegeLabCore/Gameplay/Game/Projectiles/HeavyProjectile.h"
+#include "SiegeLabCore/Gameplay/Game/Projectiles/StandardProjectile.h"
+
 void Launcher::Aim(const InputSnapshot& _input)
 {
   int yaw_direction = 0;
@@ -35,9 +39,9 @@ void Launcher::Aim(const InputSnapshot& _input)
 
   // Change kind if an input is pressed
   if (_input.IsPressed(InputButton::kLauncherSelectKindStandard))
-    m_kind = ProjectileKind::kStandard;
+    m_physics_settings = StandardProjectile().GetPhysicsSettings();
   if (_input.IsPressed(InputButton::kLauncherSelectKindHeavy))
-    m_kind = ProjectileKind::kHeavy;
+    m_physics_settings = HeavyProjectile().GetPhysicsSettings();
 }
 
 ShotSettings Launcher::GetShotSettings() const
@@ -58,9 +62,8 @@ ShotSettings Launcher::GetShotSettings() const
   // Make shot settings :)
   ShotSettings shot_settings;
   shot_settings.origin = {0, 0, 0};
-  shot_settings.direction = direction;
-  shot_settings.speed = m_speed;
-  shot_settings.kind = m_kind;
+  shot_settings.velocity = direction * m_speed;
+  shot_settings.physics_settings = m_physics_settings;
 
   return shot_settings;
 }

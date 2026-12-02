@@ -2,9 +2,9 @@
 
 void HeavyProjectile::ConfigurePhysics()
 {
-  double mass = 2.0;
-  double radius = 0.36;
-  double inertia = 0.4 * mass * radius * radius;
+  const double mass = m_physics_settings.mass;
+  const double radius = m_physics_settings.radius;
+  const double inertia = 0.4 * mass * radius * radius;
   
   cyclone::Matrix3 inertiaTensor;
   inertiaTensor.setDiagonal(inertia, inertia, inertia);
@@ -13,9 +13,9 @@ void HeavyProjectile::ConfigurePhysics()
   body.setMass(mass);
   body.setInertiaTensor(inertiaTensor);
   body.setDamping(0.99, 0.99);
-  body.setCanSleep(true);
-  body.setAwake(false);
+  body.setCanSleep(false);
+  body.setAwake(true);
   
-  sphere_.radius = radius;
-  sphere_.body = &body;
+  m_sphere.radius = radius;
+  m_sphere.body = &body;
 }

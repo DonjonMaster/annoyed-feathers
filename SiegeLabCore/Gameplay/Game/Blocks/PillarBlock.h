@@ -1,9 +1,9 @@
 ﻿#pragma once
 #include "Block.h"
 
-class PillarBlock : Block
+class PillarBlock : public Block
 {
 public:
-  PillarBlock(float _half_size, float _height, cyclone::Vector3 _pos);
+  PillarBlock(cyclone::Vector3 _pos) : Block(_pos) {}
   void ConfigurePhysics() override;
 };

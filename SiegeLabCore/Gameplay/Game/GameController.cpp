@@ -7,18 +7,32 @@
 #include "SiegeLabCore/Gameplay/Camera/OrbitCamera.h"
 
 GameController* GameController::m_instance = nullptr;
+namespace 
+{
+  const float kFixedDt = 1.0f / 60.0f;
+  const float kMaxFrameDt = 0.25f;
+}
 
 void GameController::Run()
 {
   Init();
+  
+  float accumulator = 0.0f;
 
   while (!WindowShouldClose())
   {
-    const float dt = GetFrameTime();
-    ProcessInput();
-    FixedTick(dt);
-  }
+    const float dt = std::ranges::min(GetFrameTime(), kMaxFrameDt);
 
+    ProcessInput();
+    accumulator += dt;
+    
+    while (accumulator >= kFixedDt)
+    {
+      FixedTick(kFixedDt);
+      accumulator -= kFixedDt;
+    }
+  }
+  
   Destroy();
 }
 
@@ -38,6 +52,7 @@ void GameController::ProcessInput()
 
 void GameController::FixedTick(const float _dt)
 {
+  m_scene_objects.FlushRemovals();
   m_physics_world.Step(_dt);
   m_orbit_camera.Update(m_input_snapshot, _dt);
   

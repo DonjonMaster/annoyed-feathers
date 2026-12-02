@@ -1,12 +1,10 @@
 ﻿#include "PillarBlock.h"
 
-PillarBlock::PillarBlock(float _half_size, float _height, cyclone::Vector3 _pos)
-  : Block(_pos)
-{
-  m_box_.halfSize = cyclone::Vector3(_half_size, _height, _half_size);
-}
-
 void PillarBlock::ConfigurePhysics()
 {
+  m_body_.setMass(3.0);
   m_box_.body = &m_body_;
+  m_box_.halfSize = {0.5, 1.5, 0.5};
+  m_body_.setCanSleep(true);
+  m_body_.setAwake(false);
 }

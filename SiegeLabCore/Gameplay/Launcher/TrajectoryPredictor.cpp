@@ -9,11 +9,35 @@
 #include "SiegeLabCore/Gameplay/Game/Projectiles/StandardProjectile.h"
 #include "SiegeLabCore/Gameplay/Scene/SceneObjects.h"
 
+void TrajectoryPredictorListener::OnCollision(CollisionEvent _event)
+{
+  if (_event.type == CollisionEventType::Enter)
+  {
+    m_has_collided = true;
+    m_collision_point = _event.point;
+  }
+}
+
+TrajectoryPredictor::TrajectoryPredictor() :
+  TrajectoryPredictor(GameController::GetInstance()->GetPhysicsWorld())
+{
+}
+
+TrajectoryPredictor::TrajectoryPredictor(PhysicsWorld& _physics_world) :
+  m_physics_world(_physics_world),
+  m_event_dispatcher(_physics_world.GetEventDispatcher()),
+  m_listener_token(m_event_dispatcher.Subscribe(m_listener))
+{
+}
+
+TrajectoryPredictor::~TrajectoryPredictor()
+{
+  m_event_dispatcher.Unsubscribe(m_listener_token);
+}
+
 TrajectoryPrediction TrajectoryPredictor::PredictUntilFirstContact(
   const ShotSettings& _shot_settings)
 {
-  constexpr int MAX_STEPS = 64;
-  constexpr float STEP_DURATION = 1.f / 60.f;
   
   // If last prediction is valid, return it, don't calculate another prediction
   if (CanGivePreviousPrediction(_shot_settings))
@@ -23,57 +47,78 @@ TrajectoryPrediction TrajectoryPredictor::PredictUntilFirstContact(
   m_prediction.positions.clear();
   m_prediction.end_with_collision = false;
   
+  m_listener.m_has_collided = false;
+  
   // Assign a projectile of the same kind for the `predictor_projectile`
-  EntityId id;
-  id.slot = 999;
+  const auto ghost_body = MakeGhostBody(_shot_settings);
+  const EntityId prediction_id(999, 0);
   
-  PhysicsWorld& physics_world = GameController::GetInstance()->GetPhysicsWorld();
-  Projectile* predictor_projectile = MakePredictorProjectile(_shot_settings);
-  cyclone::RigidBody& predictor_body = predictor_projectile->GetBody();
+  m_physics_world.RegisterSphere(prediction_id, 
+    *ghost_body->body, *ghost_body);
   
-  physics_world.RegisterSphere(id, 
-    predictor_projectile->m_body_, predictor_projectile->sphere_);
+  // Push initial position
+  m_prediction.positions.emplace_back(ghost_body->body->getPosition());
   
-  for (int i = 0; i < MAX_STEPS; ++i)
+  for (int i = 0; i < m_max_steps; ++i)
   {
-    predictor_body.integrate(STEP_DURATION);
-    predictor_body.addForce(cyclone::Vector3(0, -9.81, 0));
-    physics_world.Step(STEP_DURATION, true);
-    m_prediction.positions.emplace_back(predictor_body.getPosition());
+    ghost_body->body->integrate(m_step_interval);
+    m_physics_world.Step(m_step_interval, false, false);
+    m_prediction.positions.emplace_back(ghost_body->body->getPosition());
+    
+    if (m_listener.m_has_collided)
+    {
+      m_prediction.contact_point = m_listener.m_collision_point;;
+      m_prediction.end_with_collision = true;
+      break;
+    }
   }
   
-  physics_world.UnregisterObject(id);
+  m_physics_world.UnregisterObject(prediction_id);
   
-  delete predictor_projectile;
+  delete ghost_body->body;
+  delete ghost_body;
+  
   return m_prediction;
+}
+
+void TrajectoryPredictor::SetMaxSteps(int _max_steps)
+{
+  m_max_steps = _max_steps;
+}
+
+void TrajectoryPredictor::SetGravity(cyclone::Vector3 _gravity)
+{
+  m_gravity = _gravity;
 }
 
 bool TrajectoryPredictor::CanGivePreviousPrediction(
   const ShotSettings& _shot_settings) const
 {
-  return  m_prediction.shot_settings.kind == _shot_settings.kind ||
-    m_prediction.shot_settings.speed == _shot_settings.speed;
+  return
+    m_prediction.shot_settings.physics_settings.radius == _shot_settings.physics_settings.radius &&
+    m_prediction.shot_settings.physics_settings.mass == _shot_settings.physics_settings.mass &&
+    m_prediction.shot_settings.velocity == _shot_settings.velocity;
     // TODO: Check if direction is same
 }
 
-Projectile* TrajectoryPredictor::MakePredictorProjectile(const ShotSettings& _shot_settings)
+cyclone::CollisionSphere* TrajectoryPredictor::MakeGhostBody(const ShotSettings& _shot_settings)
 {
-  Projectile* predictor_projectile = nullptr;
+  const auto body = new cyclone::RigidBody();
+  const auto sphere = new cyclone::CollisionSphere();
   
-  switch (_shot_settings.kind)
-  {
-  case ProjectileKind::kStandard:
-    predictor_projectile = new StandardProjectile(); break;
-  case ProjectileKind::kHeavy:
-    predictor_projectile = new HeavyProjectile(); break;
-  }
+  sphere->body = body;
+  sphere->radius = _shot_settings.physics_settings.radius;
   
-  predictor_projectile->ConfigurePhysics();
-  cyclone::RigidBody& predictor_body = predictor_projectile->GetBody();
+  body->setMass(_shot_settings.physics_settings.mass);
+  body->setPosition(_shot_settings.origin);
+  body->setVelocity(_shot_settings.velocity);
+  body->setAcceleration(m_gravity);
+  body->setDamping(
+    _shot_settings.physics_settings.linear_damping,
+    _shot_settings.physics_settings.angular_damping
+  );
+  body->setCanSleep(true);
+  body->setAwake(true);
   
-  predictor_body.setAwake(true);
-  predictor_body.setPosition(_shot_settings.origin);
-  predictor_body.setVelocity(_shot_settings.direction * _shot_settings.speed);
-  
-  return predictor_projectile;
+  return sphere;
 }
