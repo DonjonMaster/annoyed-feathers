@@ -44,7 +44,6 @@ int main()
   ShotSettings shot_settings = launcher.GetShotSettings();
   
   TrajectoryPredictor trajectory_predictor;
-  trajectory_predictor.Init();
   TrajectoryPrediction prediction = trajectory_predictor.PredictUntilFirstContact(shot_settings);
   int prediction_index = 0;
   

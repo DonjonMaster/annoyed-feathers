@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "ShotSettings.h"
+#include "SiegeLabCore/Gameplay/Game/Projectiles/StandardProjectile.h"
 #include "SiegeLabCore/Gameplay/Input/InputController.h"
 
 class Launcher
@@ -20,5 +21,5 @@ private:
   int m_speed = 12;
   float m_yaw = 0.f;
   float m_pitch = 30.f;
-  ProjectileKind m_kind = ProjectileKind::kStandard;
+  ProjectilePhysicsSettings m_physics_settings = StandardProjectile().GetPhysicsSettings();
 };

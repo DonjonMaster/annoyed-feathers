@@ -1,5 +1,7 @@
 ﻿#include "PhysicsWorld.h"
 
+#include <iostream>
+
 PhysicsWorld::PhysicsWorld()
 {
   resolver_.setPreparedContactObserver([this](const cyclone::Contact* contacts, unsigned count)

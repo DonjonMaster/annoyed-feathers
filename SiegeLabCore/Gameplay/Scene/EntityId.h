@@ -2,6 +2,10 @@
 
 struct EntityId
 {
+  EntityId() = default;
+  EntityId(const int _slot, const int _generation) :
+    slot(_slot), generation(_generation) {}
+  
   int slot = -1;
   int generation = -1;
   

@@ -62,7 +62,8 @@ add_library(SiegeLabCore STATIC ${SIEGELAB_CORE_SOURCES})
 target_include_directories(SiegeLabCore PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(SiegeLabCore PUBLIC Cyclone raylib)
 
-add_executable(annoyed-feathers src/main.cpp)
+add_executable(annoyed-feathers src/main.cpp
+        SiegeLabCore/Gameplay/Game/Projectiles/ProjectilePhysicsSettings.h)
 target_include_directories(annoyed-feathers PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}"
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
@@ -97,6 +98,8 @@ if(BUILD_TESTING)
     target_link_libraries(SiegeLabEntitiesTests PRIVATE SiegeLabCore GTest::gtest_main)
     add_executable(SiegeLabLauncherTests SiegeLabTests/LauncherTests.cpp)
     target_link_libraries(SiegeLabLauncherTests PRIVATE SiegeLabCore GTest::gtest_main)
+    add_executable(SiegeLabTrajectoryTests SiegeLabTests/TrajectoryTests.cpp)
+    target_link_libraries(SiegeLabTrajectoryTests PRIVATE SiegeLabCore GTest::gtest_main)
 
     include(GoogleTest)
     gtest_discover_tests(SiegeLabTests)

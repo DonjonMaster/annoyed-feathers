@@ -25,6 +25,8 @@ public:
   void Reset();
   
   CollisionEventDispatcher& GetEventDispatcher() { return eventDispatcher_; }
+  size_t GetRegistrationCount() const { return registrations_.size(); }
+  size_t GetLastContactCount() const { return snapshots_.size(); }
   
 private:
   void GameEntitiesCollisions(cyclone::CollisionData& data, bool& coverageComplete);
