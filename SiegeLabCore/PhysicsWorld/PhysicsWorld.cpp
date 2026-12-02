@@ -1,6 +1,6 @@
 ﻿#include "PhysicsWorld.h"
 
-#include <iostream>
+#include <raylib.h>
 
 PhysicsWorld::PhysicsWorld()
 {
@@ -39,6 +39,19 @@ void PhysicsWorld::UnregisterObject(EntityId id)
   eventGenerator_.RemoveEndpoint(CollisionEndpoint::Entity(id));
 }
 
+void PhysicsWorld::SetContactMaterial(const float friction,
+                                     const float restitution)
+{
+  friction_ = friction;
+  restitution_ = restitution;
+}
+
+void PhysicsWorld::SetResolverIterations(const unsigned velocityIterations,
+                                         const unsigned positionIterations)
+{
+  resolver_.setIterations(velocityIterations, positionIterations);
+}
+
 void PhysicsWorld::GameEntitiesCollisions(cyclone::CollisionData& data, bool& coverageComplete)
 {
   for (std::size_t i = 0; i < registrations_.size(); ++i)
@@ -57,6 +70,7 @@ void PhysicsWorld::GameEntitiesCollisions(cyclone::CollisionData& data, bool& co
       
       if (!data.hasMoreContacts())
       {
+        coverageComplete = false;
         return;
       }
       
@@ -99,6 +113,7 @@ void PhysicsWorld::PlanesCollisions(cyclone::CollisionData& data, bool& coverage
     
     if (!data.hasMoreContacts())
     {
+      coverageComplete = false;
       return;
     }
     
@@ -149,7 +164,9 @@ void PhysicsWorld::Integrate(float dt)
   for (auto& r : registrations_)
   {
     if (r.body && r.body->getInverseMass() > 0)
+    {
       r.body->integrate(dt);
+    }
   }
 }
 
@@ -208,8 +225,8 @@ cyclone::CollisionData PhysicsWorld::createCollisionData()
   cyclone::CollisionData data;
   data.contactArray = contactBuffer_.data();
   data.reset(static_cast<unsigned>(contactBuffer_.size()));
-  data.friction = 0.8;
-  data.restitution = 0.2;
+  data.friction = friction_;
+  data.restitution = restitution_;
   data.tolerance = 0.1;
   return data;
 }
@@ -220,6 +237,8 @@ void PhysicsWorld::Step(const float dt, const bool _integrates, const bool _reso
     return;
   
   snapshots_.clear();
+  lastContactCount_ = 0;
+  ++stepIndex_;
   bool coverageComplete = true;
 
   // Integrate only movable bodies
@@ -236,6 +255,7 @@ void PhysicsWorld::Step(const float dt, const bool _integrates, const bool _reso
 
   // Collisions with planes
   PlanesCollisions(data, coverageComplete);
+  lastContactCount_ = data.contactCount;
 
   // Resolve contacts
   if (data.contactCount > 0)
@@ -247,7 +267,8 @@ void PhysicsWorld::Step(const float dt, const bool _integrates, const bool _reso
   // Refresh the GameEntities data
   AfterContact();
   
-  auto events = eventGenerator_.Generate(snapshots_, coverageComplete);
+  auto events = eventGenerator_.Generate(snapshots_, coverageComplete,
+                                         stepIndex_);
   
   eventDispatcher_.Publish(events);
 }
@@ -255,5 +276,7 @@ void PhysicsWorld::Step(const float dt, const bool _integrates, const bool _reso
 void PhysicsWorld::Reset()
 {
   snapshots_.clear();
+  lastContactCount_ = 0;
+  stepIndex_ = 0;
   eventGenerator_.Reset();
 }

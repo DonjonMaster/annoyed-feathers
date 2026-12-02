@@ -13,8 +13,8 @@ void HeavyProjectile::ConfigurePhysics()
   body.setMass(mass);
   body.setInertiaTensor(inertiaTensor);
   body.setDamping(0.99, 0.99);
-  body.setCanSleep(true);
-  body.setAwake(false);
+  body.setCanSleep(false);
+  body.setAwake(true);
   
   m_sphere.radius = radius;
   m_sphere.body = &body;

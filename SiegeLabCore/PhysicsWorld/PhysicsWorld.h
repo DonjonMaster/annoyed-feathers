@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include <array>
+#include <cstdint>
 #include <functional>
 #include <vector>
 
@@ -20,6 +21,15 @@ public:
                    cyclone::CollisionBox& box);
   void RegisterPlane(cyclone::CollisionPlane plane);
   void UnregisterObject(EntityId id);
+  std::size_t RegisteredObjectCount() const { return registrations_.size(); }
+  unsigned LastContactCount() const { return lastContactCount_; }
+  const std::vector<ContactSnapshot>& LastContactSnapshots() const
+  {
+    return snapshots_;
+  }
+  void SetContactMaterial(float friction, float restitution);
+  void SetResolverIterations(unsigned velocityIterations,
+                             unsigned positionIterations);
   cyclone::CollisionData createCollisionData();
   void Step(float dt, bool _integrates = true, bool _resolve = true);
   void Reset();
@@ -45,6 +55,10 @@ private:
   
   // Contacts
   std::vector<ContactSnapshot> snapshots_;
+  unsigned lastContactCount_ = 0;
+  std::uint64_t stepIndex_ = 0;
+  float friction_ = 0.8f;
+  float restitution_ = 0.2f;
   CollisionEventGenerator eventGenerator_;
   CollisionEventDispatcher eventDispatcher_;
 

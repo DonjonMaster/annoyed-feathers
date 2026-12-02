@@ -14,7 +14,7 @@ void StandardProjectile::ConfigurePhysics()
   body.setInertiaTensor(inertiaTensor);
   body.setDamping(m_physics_settings.linear_damping, m_physics_settings.angular_damping);
   body.setCanSleep(true);
-  body.setAwake(false);
+  body.setAwake(true);
   
   m_sphere.radius = radius;
   m_sphere.body = &body;
