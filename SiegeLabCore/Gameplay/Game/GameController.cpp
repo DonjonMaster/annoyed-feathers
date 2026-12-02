@@ -49,6 +49,8 @@ void GameController::Init()
   ground.direction = cyclone::Vector3(0, 1, 0);
   ground.offset = 0;
   m_physics_world.RegisterPlane(ground);
+  
+  m_scene_objects.CreateEntity<CubeBlock>(4, cyclone::Vector3{7, 4, 4});
 }
 
 void GameController::Destroy()
