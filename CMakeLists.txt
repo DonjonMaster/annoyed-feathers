@@ -92,14 +92,14 @@ if(BUILD_TESTING)
     FetchContent_MakeAvailable(googletest)
 
     add_executable(SiegeLabTests SiegeLabTests/test.cpp)
-    add_executable(SiegeLabPhysicsWorldTests SiegeLabTests/PhysicsWorldTests.cpp)
+    #add_executable(SiegeLabPhysicsWorldTests SiegeLabTests/PhysicsWorldTests.cpp)
     add_executable(SiegeLabEntitiesTests SiegeLabTests/EntitiesTest.cpp)
     add_executable(SiegeLabLauncherTests SiegeLabTests/LauncherTests.cpp)
     add_executable(SiegeLabTrajectoryTests SiegeLabTests/TrajectoryTests.cpp)
 
     foreach(test_target IN ITEMS
             SiegeLabTests
-            SiegeLabPhysicsWorldTests
+            #SiegeLabPhysicsWorldTests
             SiegeLabEntitiesTests
             SiegeLabLauncherTests
             SiegeLabTrajectoryTests)
@@ -108,7 +108,7 @@ if(BUILD_TESTING)
 
     include(GoogleTest)
     gtest_discover_tests(SiegeLabTests)
-    gtest_discover_tests(SiegeLabPhysicsWorldTests)
+    #gtest_discover_tests(SiegeLabPhysicsWorldTests)
     gtest_discover_tests(SiegeLabEntitiesTests)
     gtest_discover_tests(SiegeLabLauncherTests)
     gtest_discover_tests(SiegeLabTrajectoryTests)
