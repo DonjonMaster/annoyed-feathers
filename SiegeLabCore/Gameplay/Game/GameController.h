@@ -29,6 +29,12 @@ public:
     return m_physics_world;
   }
   
+  // Get SceneObjects instance of the game
+  SceneObjects& GetSceneObjects()
+  {
+    return m_scene_objects;
+  }
+  
 private:
   void Init();
   void Destroy();

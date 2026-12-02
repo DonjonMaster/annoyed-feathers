@@ -34,6 +34,6 @@ void SceneObjects::FlushRemovals()
 void SceneObjects::Draw()
 {
   for (const auto object : m_pool.GetObjects())
-    if (object)
+    if (object && object->is_occupied)
       object->object->Draw();
 }

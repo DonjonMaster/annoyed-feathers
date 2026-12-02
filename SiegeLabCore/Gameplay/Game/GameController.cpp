@@ -62,8 +62,8 @@ void GameController::ProcessInput()
 
 void GameController::FixedTick(const float _dt)
 {
-  m_scene_objects.FlushRemovals();
   m_physics_world.Step(_dt);
+  m_scene_objects.FlushRemovals();
   m_orbit_camera.Update(m_input_snapshot, _dt);
   
   m_launcher.Aim(m_input_snapshot);
