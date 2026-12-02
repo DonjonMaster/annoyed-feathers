@@ -23,6 +23,7 @@ enum class InputButton : int
   kLauncherSpeedDown,
   kLauncherSelectKindHeavy,
   kLauncherSelectKindStandard,
+  kFire,
   
   // Global
   kCount,

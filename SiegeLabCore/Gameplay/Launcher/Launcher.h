@@ -7,6 +7,8 @@ class Launcher
 {
 public:
   void Aim(const InputSnapshot& _input);
+  void TryFire(const InputSnapshot& _input_snapshot,
+    const ShotSettings& _shot_settings, SceneObjects& _scene_objects);
   
   // Get shot settings made of Launcher's settings
   ShotSettings GetShotSettings() const;
@@ -25,5 +27,8 @@ private:
   int m_speed = 12;
   float m_yaw = 0.f;
   float m_pitch = 30.f;
-  ProjectilePhysicsSettings m_physics_settings = StandardProjectile().GetPhysicsSettings();
+  ShotSettings::KindEnum m_kind = ShotSettings::kStandard;
+  ProjectilePhysicsSettings m_physics_settings = 
+    StandardProjectile().GetPhysicsSettings();
+  EntityId m_active_id;
 };

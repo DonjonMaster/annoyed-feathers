@@ -10,7 +10,7 @@ public:
   
   void Fire(ShotSettings _settings);
   void RegisterPhysics(PhysicsWorld& _world) override;
-  void Draw() override {}
+  void Draw() override;
   
   // Get physics settings
   const ProjectilePhysicsSettings& GetPhysicsSettings() const { return m_physics_settings; }
@@ -18,4 +18,5 @@ public:
 protected:
   ProjectilePhysicsSettings m_physics_settings;
   cyclone::CollisionSphere m_sphere;
+  
 };

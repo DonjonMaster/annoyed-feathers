@@ -3,6 +3,7 @@
 #include <raylib.h>
 
 #include "Blocks/CubeBlock.h"
+#include "Projectiles/HeavyProjectile.h"
 #include "SiegeLabCore/Gameplay/Camera/CameraManager.h"
 #include "SiegeLabCore/Gameplay/Camera/OrbitCamera.h"
 
@@ -44,6 +45,10 @@ void GameController::Run()
 void GameController::Init()
 {
   m_camera_manager.SetActive(&m_orbit_camera);
+  cyclone::CollisionPlane ground;
+  ground.direction = cyclone::Vector3(0, 1, 0);
+  ground.offset = 0;
+  m_physics_world.RegisterPlane(ground);
 }
 
 void GameController::Destroy()
@@ -63,6 +68,7 @@ void GameController::FixedTick(const float _dt)
   
   m_launcher.Aim(m_input_snapshot);
   m_shot_settings = m_launcher.GetShotSettings();
+  m_launcher.TryFire(m_input_snapshot, m_shot_settings, m_scene_objects);
   m_shot_prediction = m_trajectory_predictor.PredictUntilFirstContact(m_shot_settings);
 }
 

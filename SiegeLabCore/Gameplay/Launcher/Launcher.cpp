@@ -7,6 +7,7 @@
 #include "core.h"
 #include "SiegeLabCore/Gameplay/Game/Projectiles/HeavyProjectile.h"
 #include "SiegeLabCore/Gameplay/Game/Projectiles/StandardProjectile.h"
+#include "SiegeLabCore/Gameplay/Scene/SceneObjects.h"
 
 void Launcher::Aim(const InputSnapshot& _input)
 {
@@ -34,9 +35,34 @@ void Launcher::Aim(const InputSnapshot& _input)
 
   // Change kind if an input is pressed
   if (_input.IsPressed(InputButton::kLauncherSelectKindStandard))
+  {
     m_physics_settings = StandardProjectile().GetPhysicsSettings();
+    m_kind = ShotSettings::kStandard;
+  }
   if (_input.IsPressed(InputButton::kLauncherSelectKindHeavy))
+  {
     m_physics_settings = HeavyProjectile().GetPhysicsSettings();
+    m_kind = ShotSettings::kHeavy;
+  }
+}
+
+void Launcher::TryFire(const InputSnapshot& _input_snapshot,
+  const ShotSettings& _shot_settings, SceneObjects& _scene_objects)
+{
+  if (
+    _input_snapshot.IsPressed(InputButton::kFire) &&
+    !_scene_objects.Get(m_active_id)
+    )
+  {
+    if (_shot_settings.kind == ShotSettings::kStandard)
+      m_active_id = _scene_objects.CreateEntity<StandardProjectile>();
+    else
+      m_active_id = _scene_objects.CreateEntity<HeavyProjectile>();
+    
+    GameEntity* entity = _scene_objects.Get(m_active_id);
+    if (const auto projectile = dynamic_cast<Projectile*>(entity))
+      projectile->Fire(_shot_settings);
+  }
 }
 
 ShotSettings Launcher::GetShotSettings() const
@@ -59,6 +85,7 @@ ShotSettings Launcher::GetShotSettings() const
   shot_settings.origin = direction * 1.25f + cyclone::Vector3(0, 0.65, 0);
   shot_settings.velocity = direction * m_speed;
   shot_settings.physics_settings = m_physics_settings;
+  shot_settings.kind = m_kind;
 
   return shot_settings;
 }

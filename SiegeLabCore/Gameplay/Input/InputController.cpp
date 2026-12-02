@@ -76,4 +76,8 @@ void InputController::CaptureLauncherInputs(InputSnapshot& _input)
   _input.buttons.set(
     static_cast<std::size_t>(InputButton::kLauncherSelectKindHeavy),
     IsKeyDown(KEY_TWO));
+  
+  _input.buttons.set(
+    static_cast<std::size_t>(InputButton::kFire),
+    IsKeyDown(KEY_SPACE));
 }
