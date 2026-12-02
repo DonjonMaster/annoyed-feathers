@@ -1,6 +1,8 @@
 ﻿#include "Block.h"
 
+#include <cmath>
 #include <raylib.h>
+#include <rlgl.h>
 
 Block::Block(const cyclone::Vector3& _pos)
 {
@@ -24,7 +26,27 @@ void Block::RegisterPhysics(PhysicsWorld& _world)
 
 void Block::Draw()
 {
-  const cyclone::Vector3 p = m_body_.getPosition();
-  const cyclone::Vector3 s = m_box_.halfSize;
-  DrawCube(Vector3(p.x, p.y, p.z), 2.0f * s.x, 2.0f * s.y, 2.0f * s.z, WHITE);
+  const auto p = m_body_.getPosition();
+  const auto s = m_box_.halfSize;
+  const auto q = m_body_.getOrientation();
+
+  const float x = static_cast<float>(q.i);
+  const float y = static_cast<float>(q.j);
+  const float z = static_cast<float>(q.k);
+  const float w = static_cast<float>(q.r);
+  const float sinHalfAngle = std::sqrt(x * x + y * y + z * z);
+
+  Vector3 axis = {0.0f, 1.0f, 0.0f};
+  if (sinHalfAngle > 1e-6f)
+    axis = {x / sinHalfAngle, y / sinHalfAngle, z / sinHalfAngle};
+
+  const float angleDegrees =
+    2.0f * std::atan2(sinHalfAngle, w) * 57.295779513f;
+
+  rlPushMatrix();
+  rlTranslatef(p.x, p.y, p.z);
+  rlRotatef(angleDegrees, axis.x, axis.y, axis.z);
+  DrawCube({0.0f, 0.0f, 0.0f},
+           2.0f * s.x, 2.0f * s.y, 2.0f * s.z, WHITE);
+  rlPopMatrix();
 }

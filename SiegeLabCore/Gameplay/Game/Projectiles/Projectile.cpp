@@ -6,6 +6,9 @@
 
 void ProjectileListener::OnCollision(CollisionEvent _event)
 {
+  if (_event.idA != m_entity_id && _event.idB != m_entity_id)
+    return;
+    
   if (_event.type == CollisionEventType::Enter)
   {
     GameController::GetInstance()->GetSceneObjects().RequestRemove(m_entity_id);
@@ -24,7 +27,7 @@ Projectile::~Projectile()
 {
   if (m_listener_token != -1)
   {
-    PhysicsWorld pw = GameController::GetInstance()->GetPhysicsWorld();
+    PhysicsWorld& pw = GameController::GetInstance()->GetPhysicsWorld();
     pw.GetEventDispatcher().Unsubscribe(m_listener_token);
   }
 }

@@ -3,6 +3,7 @@
 #include <raylib.h>
 
 #include "Blocks/CubeBlock.h"
+#include "Blocks/PillarBlock.h"
 #include "Projectiles/HeavyProjectile.h"
 #include "SiegeLabCore/Gameplay/Camera/CameraManager.h"
 #include "SiegeLabCore/Gameplay/Camera/OrbitCamera.h"
@@ -50,7 +51,8 @@ void GameController::Init()
   ground.offset = 0;
   m_physics_world.RegisterPlane(ground);
   
-  m_scene_objects.CreateEntity<CubeBlock>(4, cyclone::Vector3{7, 4, 4});
+  m_scene_objects.CreateEntity<PillarBlock>(cyclone::Vector3(5, 1.5, 0));
+  m_scene_objects.CreateEntity<CubeBlock>(0.5, cyclone::Vector3{5, 3.5, 0});
 }
 
 void GameController::Destroy()

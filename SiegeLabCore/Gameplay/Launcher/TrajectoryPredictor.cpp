@@ -46,7 +46,7 @@ TrajectoryPrediction TrajectoryPredictor::PredictUntilFirstContact(
   
   // Assign a projectile of the same kind for the `predictor_projectile`
   const auto ghost_body = MakeGhostBody(_shot_settings);
-  const EntityId prediction_id(999, 0);
+  const EntityId prediction_id(-999, 0);
   
   m_physics_world.RegisterSphere(prediction_id, 
     *ghost_body->body, *ghost_body);
