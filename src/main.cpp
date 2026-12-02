@@ -29,6 +29,12 @@ int main()
   scene_objects->CreateEntity<CubeBlock>(cyclone::Vector3(4, 30, 0));
   //scene_objects->CreateEntity<StandardProjectile>();
   
+  // Plane init
+  cyclone::CollisionPlane ground;
+  ground.direction = cyclone::Vector3(0, 1, 0);
+  ground.offset = 0;
+  scene_objects->GetPhysicsWorld().RegisterPlane(ground);
+  
   GameController game_controller;
   game_controller.Run();
   
@@ -85,7 +91,7 @@ int main()
     // draw our texture to the screen
     DrawTexture(wabbit, 400, 200, WHITE);
     
-    DrawCube({2, 1, 1}, 2, 2, 2, BLUE);
+    //DrawCube({2, 1, 1}, 2, 2, 2, BLUE);
 
     if (prediction.positions.size() > 0)
     {

@@ -66,7 +66,7 @@ TrajectoryPrediction TrajectoryPredictor::PredictUntilFirstContact(
     
     if (m_listener.m_has_collided)
     {
-      m_prediction.contact_point = m_listener.m_collision_point;;
+      m_prediction.contact_point = m_listener.m_collision_point;
       m_prediction.end_with_collision = true;
       break;
     }
