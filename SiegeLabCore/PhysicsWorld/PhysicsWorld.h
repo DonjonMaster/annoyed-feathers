@@ -66,5 +66,5 @@ private:
   static const unsigned MaxContacts = 1024;
   
   std::array<cyclone::Contact, MaxContacts> contactBuffer_{};
-  cyclone::ContactResolver resolver_ = cyclone::ContactResolver(4);
+  cyclone::ContactResolver resolver_ = cyclone::ContactResolver(8);
 };

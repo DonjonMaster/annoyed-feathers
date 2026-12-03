@@ -2,6 +2,7 @@
 
 #include <raylib.h>
 
+#include "Blocks/CageBlock.h"
 #include "Blocks/CubeBlock.h"
 #include "Blocks/PillarBlock.h"
 #include "Projectiles/HeavyProjectile.h"
@@ -53,6 +54,7 @@ void GameController::Init()
   
   m_scene_objects.CreateEntity<PillarBlock>(cyclone::Vector3(5, 1.5, 0));
   m_scene_objects.CreateEntity<CubeBlock>(0.5, cyclone::Vector3{5, 3.5, 0});
+  m_scene_objects.CreateEntity<CageBlock>(cyclone::Vector3{8, 0.35, 0});
 }
 
 void GameController::Destroy()

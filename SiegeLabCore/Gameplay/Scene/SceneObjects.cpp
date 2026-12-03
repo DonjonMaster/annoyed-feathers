@@ -7,7 +7,7 @@ GameEntity* SceneObjects::Get(const EntityId _id)
 
 void SceneObjects::RequestRemove(EntityId _id)
 {
-  for (auto removal : m_removals)
+  for (const auto removal : m_removals)
     if (
       _id.slot == removal.slot &&
       _id.generation == removal.generation

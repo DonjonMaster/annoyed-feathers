@@ -4,6 +4,8 @@
 #include <raylib.h>
 #include <rlgl.h>
 
+#include "SiegeLabCore/Gameplay/Game/GameController.h"
+
 Block::Block(const cyclone::Vector3& _pos)
 {
   m_body_.setPosition(_pos);

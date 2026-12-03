@@ -25,7 +25,7 @@ Projectile::Projectile(ProjectilePhysicsSettings _physics_settings) :
 
 Projectile::~Projectile()
 {
-  if (m_listener_token != -1)
+  if (m_listener_token != std::numeric_limits<uint64_t>::max())
   {
     PhysicsWorld& pw = GameController::GetInstance()->GetPhysicsWorld();
     pw.GetEventDispatcher().Unsubscribe(m_listener_token);
