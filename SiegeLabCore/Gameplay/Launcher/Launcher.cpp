@@ -61,7 +61,10 @@ void Launcher::TryFire(const InputSnapshot& _input_snapshot,
     
     GameEntity* entity = _scene_objects.Get(m_active_id);
     if (const auto projectile = dynamic_cast<Projectile*>(entity))
+    {
       projectile->Fire(_shot_settings);
+      ++m_current_fire_count; 
+    }
   }
 }
 

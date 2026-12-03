@@ -9,6 +9,8 @@ int main()
   InitWindow(1600, 900, "Annoyed Feathers");
   SearchAndSetResourceDir("resources");
   
+  cyclone::setSleepEpsilon(0.8);
+  
   GameController* game_controller = GameController::GetInstance();
   game_controller->Run();
   

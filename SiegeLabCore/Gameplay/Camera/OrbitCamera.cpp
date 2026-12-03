@@ -5,16 +5,16 @@
 
 void OrbitCamera::Update(const InputSnapshot& _input, float _dt)
 {
-  const float yawAxis =
+  const float yaw_axis =
     static_cast<float>(_input.IsDown(InputButton::kYawRight)) -
     static_cast<float>(_input.IsDown(InputButton::kYawLeft));
 
-  const float pitchAxis =
+  const float pitch_axis =
     static_cast<float>(_input.IsDown(InputButton::kPitchUp)) -
     static_cast<float>(_input.IsDown(InputButton::kPitchDown));
 
-  m_yaw += yawAxis * m_rotation_speed * _dt;
-  m_pitch += pitchAxis * m_rotation_speed * _dt;
+  m_yaw += yaw_axis * m_rotation_speed * _dt;
+  m_pitch += pitch_axis * m_rotation_speed * _dt;
 
   if (_input.IsDown(InputButton::kOrbit))
   {
@@ -24,8 +24,10 @@ void OrbitCamera::Update(const InputSnapshot& _input, float _dt)
   
   if (_input.wheel_delta != 0)
   {
-    m_radius = std::clamp(m_radius - _input.wheel_delta, 8.f, 20.f);
+    m_radius = std::clamp(m_radius - _input.wheel_delta, 8.f, 35.f);
   }
+  
+  m_pitch = std::clamp(m_pitch, 5.f, 85.f);
   
   UpdateCamera3D();
 }

@@ -87,7 +87,7 @@ void GameController::Render()
   
   BeginMode3D(m_orbit_camera);
   
-  DrawGrid(60, 1.f);
+  DrawPlane(Vector3(), Vector2(8000, 8000), DARKGREEN);
   
   m_scene_objects.Draw();
 
@@ -107,6 +107,7 @@ void GameController::Render()
       DrawLine3D(Vector3(s.x, s.y, s.z), Vector3(e.x, e.y, e.z), RED);
     }
   }
+  
   
   EndMode3D();
   

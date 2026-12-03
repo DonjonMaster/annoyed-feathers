@@ -11,9 +11,9 @@ public:
 private:
   void UpdateCamera3D();
   
-  Vector3 m_target = {0, 0, 0};
-  float m_yaw = 0.f;
-  float m_pitch = 0.f;
-  float m_rotation_speed = 2.0f;
+  Vector3 m_target = {0, 0.75, 0};
+  float m_yaw = -35.f;
+  float m_pitch = 30.f;
+  float m_rotation_speed = 100.0f;
   float m_radius = 10.f;
 };

@@ -48,7 +48,7 @@ private:
   CollisionEventDispatcher& m_event_dispatcher;
   uint64_t m_listener_token;
   
-  int m_max_steps = 64;
+  int m_max_steps = 800;
   float m_step_interval = 1.f / 60.f;
   cyclone::Vector3 m_gravity = cyclone::Vector3(0, -9.81, 0);
 };

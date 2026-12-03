@@ -50,7 +50,11 @@ void Block::Draw()
   rlPushMatrix();
   rlTranslatef(p.x, p.y, p.z);
   rlRotatef(angleDegrees, axis.x, axis.y, axis.z);
-  DrawCube({0.0f, 0.0f, 0.0f},
-           2.0f * s.x, 2.0f * s.y, 2.0f * s.z, WHITE);
+  
+  DrawCube({ 0.f, 0.f, 0.f },
+           2.f * s.x, 2.f * s.y, 2.0f * s.z, m_color);
+  DrawCubeWires({ 0.f, 0.f, 0.f },
+                2.f * s.x, 2.f * s.y, 2.f * s.z, WHITE);
+  
   rlPopMatrix();
 }

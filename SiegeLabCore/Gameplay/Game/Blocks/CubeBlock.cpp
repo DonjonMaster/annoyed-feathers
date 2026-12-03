@@ -11,5 +11,5 @@ void CubeBlock::ConfigurePhysics()
   m_body_.setMass(1.5);
   m_box.body = &m_body_;
   m_body_.setCanSleep(true);
-  m_body_.setAwake(true);
+  m_body_.setAwake(false);
 }

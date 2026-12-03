@@ -21,6 +21,8 @@ void CageBlockListener::OnCollision(CollisionEvent _event)
 
 CageBlock::CageBlock(const cyclone::Vector3& _pos) : Block(_pos)
 {
+  m_color = ORANGE;
+  m_outline = YELLOW;
 }
 
 CageBlock::~CageBlock()
@@ -44,7 +46,7 @@ void CageBlock::ConfigurePhysics()
   m_box.halfSize = cyclone::Vector3(0.35, 0.35, 0.35);
   m_box.body = &m_body_;
   m_body_.setCanSleep(true);
-  m_body_.setAwake(true);
+  m_body_.setAwake(false);
 }
 
 void CageBlock::RegisterPhysics(PhysicsWorld& _world)

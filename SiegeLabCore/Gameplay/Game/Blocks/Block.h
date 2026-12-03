@@ -1,4 +1,6 @@
 ﻿#pragma once
+#include <raylib.h>
+
 #include "Cyclone/include/collide_fine.h"
 #include "SiegeLabCore/Gameplay/Game/GameEntity.h"
 
@@ -11,4 +13,6 @@ public:
 
 protected:
   cyclone::CollisionBox m_box;
+  Color m_color = LIGHTGRAY;
+  Color m_outline = WHITE;
 };

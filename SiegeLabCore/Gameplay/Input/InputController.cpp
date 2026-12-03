@@ -65,11 +65,11 @@ void InputController::CaptureLauncherInputs(InputSnapshot& _input)
 
   _input.buttons.set(
     static_cast<std::size_t>(InputButton::kLauncherSpeedUp),
-    IsKeyDown(KEY_Q));
+    IsKeyDown(KEY_E));
 
   _input.buttons.set(
     static_cast<std::size_t>(InputButton::kLauncherSpeedDown),
-    IsKeyDown(KEY_E));
+    IsKeyDown(KEY_Q));
 
   _input.buttons.set(
     static_cast<std::size_t>(InputButton::kLauncherSelectKindStandard),
