@@ -159,6 +159,7 @@
   <ItemGroup>
     <ClCompile Include="Gameplay\Camera\CameraManager.cpp" />
     <ClCompile Include="Gameplay\Camera\ICameraController.cpp" />
+    <ClCompile Include="Gameplay\Camera\OrbitCamera.cpp" />
     <ClCompile Include="Gameplay\Game\Blocks\Block.cpp" />
     <ClCompile Include="Gameplay\Game\Blocks\CageBlock.cpp" />
     <ClCompile Include="Gameplay\Game\Blocks\CubeBlock.cpp" />
@@ -174,7 +175,6 @@
     <ClCompile Include="Gameplay\Launcher\Launcher.cpp" />
     <ClCompile Include="Gameplay\Launcher\ShotSettings.cpp" />
     <ClCompile Include="Gameplay\Launcher\TrajectoryPredictor.cpp" />
-        <ClCompile Include="Gameplay\Scene\ObjectPool.cpp" />
         <ClCompile Include="Gameplay\Scene\SceneObjects.cpp" />
         <ClCompile Include="Gameplay\Scene\SceneRenderer.cpp" />
     <ClCompile Include="PhysicsWorld\CollisionEvents\CollisionEvent.cpp"/>
@@ -198,6 +198,7 @@
   <ItemGroup>
     <ClInclude Include="Gameplay\Camera\CameraManager.h" />
     <ClInclude Include="Gameplay\Camera\ICameraController.h" />
+    <ClInclude Include="Gameplay\Camera\OrbitCamera.h" />
     <ClInclude Include="Gameplay\Game\Blocks\Block.h" />
     <ClInclude Include="Gameplay\Game\Blocks\CageBlock.h" />
     <ClInclude Include="Gameplay\Game\Blocks\CubeBlock.h" />
@@ -213,7 +214,9 @@
     <ClInclude Include="Gameplay\Launcher\Launcher.h" />
     <ClInclude Include="Gameplay\Launcher\ShotSettings.h" />
     <ClInclude Include="Gameplay\Launcher\TrajectoryPredictor.h" />
+    <ClInclude Include="Gameplay\Scene\EntityId.h" />
     <ClInclude Include="Gameplay\Scene\ObjectPool.h" />
+    <ClInclude Include="Gameplay\Scene\ObjectPool.inl" />
     <ClInclude Include="Gameplay\Scene\SceneObjects.h" />
     <ClInclude Include="Gameplay\Scene\SceneRenderer.h" />
     <ClInclude Include="PhysicsWorld\CollisionEvents\CollisionEvent.h"/>

@@ -415,7 +415,9 @@ unsigned CollisionDetector::boxAndBox(
   //if (!IntersectionTests::boxAndBox(one, two)) return 0;
 
   // Find the vector between the two centres
-  Vector3 toCentre = two.getAxis(3) - one.getAxis(3);
+  Vector3 one_axis = one.getAxis(3);
+  Vector3 two_axis = two.getAxis(3);
+  Vector3 toCentre = two_axis - one_axis;
 
   // We start assuming there is no contact
   real pen = REAL_MAX;
@@ -694,7 +696,11 @@ unsigned CollisionDetector::boxAndHalfSpace(
       // Move onto the next contact
       contact++;
       contactsUsed++;
-      if (contactsUsed == (unsigned)data->contactsLeft) return contactsUsed;
+      if (contactsUsed == (unsigned)data->contactsLeft)
+      {
+        data->addContacts(contactsUsed);
+        return contactsUsed;
+      }
     }
   }
 
