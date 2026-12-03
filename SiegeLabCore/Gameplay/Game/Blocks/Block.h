@@ -6,7 +6,6 @@ class Block : public GameEntity
 {
 public:
   Block(const cyclone::Vector3& _pos);
-  ~Block();
   void RegisterPhysics(PhysicsWorld& _world) override;
   void Draw() override;
 
