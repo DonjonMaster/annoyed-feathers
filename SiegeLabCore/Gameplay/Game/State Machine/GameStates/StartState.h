@@ -4,12 +4,15 @@
 
 class StartState : public FSM::State<GameContext>
 {
-  void Enter(GameContext m_context) override
+  void Enter(GameContext _context) override
   {
-    
+    if (_context.m_input_snapshot.IsPressed(InputButton::kFire))
+    {
+      
+    }
   }
   
-  void Exit (GameContext m_context) override
+  void Exit(GameContext _context) override
   {
     
   }

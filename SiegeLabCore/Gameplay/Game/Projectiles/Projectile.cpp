@@ -34,20 +34,20 @@ Projectile::~Projectile()
 
 void Projectile::Fire(ShotSettings _settings)
 {
-  m_body_.setPosition(_settings.origin);
-  m_body_.setVelocity(_settings.velocity);
-  m_body_.setAcceleration(cyclone::Vector3{0, -9.81, 0});
+  m_body.setPosition(_settings.origin);
+  m_body.setVelocity(_settings.velocity);
+  m_body.setAcceleration(cyclone::Vector3{0, -9.81, 0});
 }
 
 void Projectile::RegisterPhysics(PhysicsWorld& _world)
 {
   m_listener.m_entity_id = m_id_;
-  _world.RegisterSphere(m_id_, m_body_, m_sphere);
+  _world.RegisterSphere(m_id_, m_body, m_sphere);
   m_listener_token = _world.GetEventDispatcher().Subscribe(m_listener);
 }
 
 void Projectile::Draw()
 {
-  cyclone::Vector3 pos = m_body_.getPosition();
+  cyclone::Vector3 pos = m_body.getPosition();
   DrawSphere(Vector3(pos.x, pos.y, pos.z), m_sphere.radius, RED);
 }

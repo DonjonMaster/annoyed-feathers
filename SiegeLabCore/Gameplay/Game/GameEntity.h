@@ -12,9 +12,9 @@ public:
   virtual void RegisterPhysics(PhysicsWorld& _world) {}
   virtual void Draw() {}
   
-  cyclone::RigidBody& GetBody() {return  m_body_;}
+  cyclone::RigidBody& GetBody() { return m_body; }
   
 protected:
   EntityId m_id_;
-  cyclone::RigidBody m_body_;
+  cyclone::RigidBody m_body;
 };

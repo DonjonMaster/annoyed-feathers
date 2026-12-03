@@ -14,8 +14,8 @@ namespace FSM
     template<typename StateType>
     StateType* CreateState();
     
-    void Init(State* m_initalState, ContextType m_context);
-    void Update(ContextType m_context);
+    void Init(State* _inital_state, ContextType _context);
+    void Update(ContextType _context);
     
   private:
     std::vector<State*> m_states;

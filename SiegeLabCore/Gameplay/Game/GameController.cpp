@@ -2,12 +2,9 @@
 
 #include <raylib.h>
 
-#include "Blocks/CageBlock.h"
-#include "Blocks/CubeBlock.h"
-#include "Blocks/PillarBlock.h"
-#include "Projectiles/HeavyProjectile.h"
-#include "SiegeLabCore/Gameplay/Camera/CameraManager.h"
-#include "SiegeLabCore/Gameplay/Camera/OrbitCamera.h"
+#include "State Machine/GameStates/StartState.h"
+#include "State Machine/GameStates/PlayingState.h"
+#include "State Machine/GameStates/GameOverState.h"
 
 GameController* GameController::m_instance = nullptr;
 namespace 
@@ -16,10 +13,54 @@ namespace
   const float kMaxFrameDt = 0.25f;
 }
 
+GameController::GameController() : m_context(GameContext())
+{
+}
+
+void GameController::Init()
+{
+  const auto start_state = m_state_machine.CreateState<StartState>();
+  const auto playing_state = m_state_machine.CreateState<PlayingState>();
+  const auto game_over_state = m_state_machine.CreateState<GameOverState>();
+  m_state_machine.Init(start_state, m_context);
+  
+  start_state->AddTransition(
+    [&](GameContext _context)
+    { return m_context.m_input_snapshot.IsDown(InputButton::kFire); },
+    playing_state
+  );
+  
+  playing_state->AddTransition(
+    [&](GameContext _context)
+    { return !m_context.m_scene_objects.Get(EntityId(7, 0)); },
+    game_over_state
+  );
+  
+  game_over_state->AddTransition(
+    [&](GameContext _context)
+    { return m_context.m_input_snapshot.IsDown(InputButton::kFire); },
+    start_state
+  );
+  
+  /*
+  m_context.m_camera_manager.SetActive(&m_orbit_camera);
+  cyclone::CollisionPlane ground;
+  ground.direction = cyclone::Vector3(0, 1, 0);
+  ground.offset = 0;
+  m_physics_world.RegisterPlane(ground);
+  
+  m_scene_objects.CreateEntity<PillarBlock>(cyclone::Vector3(5, 1.5, 0));
+  m_scene_objects.CreateEntity<CubeBlock>(0.5, cyclone::Vector3{5, 3.5, 0});
+  m_scene_objects.CreateEntity<CageBlock>(cyclone::Vector3{8, 0.35, 0});
+  */
+}
+
+void GameController::Destroy()
+{
+}
+
 void GameController::Run()
 {
-  Init();
-  
   float accumulator = 0.0f;
 
   while (!WindowShouldClose())
@@ -30,7 +71,6 @@ void GameController::Run()
     
     accumulator += dt;
     
-    // Update game's simulation
     while (accumulator >= kFixedDt)
     {
       FixedTick(kFixedDt);
@@ -40,34 +80,19 @@ void GameController::Run()
     // Once simulation is completely updated, render everything
     Render();
   }
-  
-  Destroy();
-}
-
-void GameController::Init()
-{
-  m_camera_manager.SetActive(&m_orbit_camera);
-  cyclone::CollisionPlane ground;
-  ground.direction = cyclone::Vector3(0, 1, 0);
-  ground.offset = 0;
-  m_physics_world.RegisterPlane(ground);
-  
-  m_scene_objects.CreateEntity<PillarBlock>(cyclone::Vector3(5, 1.5, 0));
-  m_scene_objects.CreateEntity<CubeBlock>(0.5, cyclone::Vector3{5, 3.5, 0});
-  m_scene_objects.CreateEntity<CageBlock>(cyclone::Vector3{8, 0.35, 0});
-}
-
-void GameController::Destroy()
-{
 }
 
 void GameController::ProcessInput()
 {
-  m_input_snapshot = m_input_controller.Capture();
+  m_context.m_input_snapshot = m_context.m_input_controller.Capture();
 }
 
 void GameController::FixedTick(const float _dt)
 {
+  m_context.m_dt = _dt;
+  m_state_machine.Update(m_context);
+  
+  /*
   m_physics_world.Step(_dt);
   m_orbit_camera.Update(m_input_snapshot, _dt);
   
@@ -77,11 +102,16 @@ void GameController::FixedTick(const float _dt)
   m_shot_prediction = m_trajectory_predictor.PredictUntilFirstContact(m_shot_settings);
   
   m_scene_objects.FlushRemovals();
+  */
 }
 
 void GameController::Render()
 {
   BeginDrawing();
+  ClearBackground(Color(105, 206, 235));
+  EndDrawing();
+  
+  /*BeginDrawing();
   
   ClearBackground(Color(105, 206, 235));
   
@@ -111,7 +141,7 @@ void GameController::Render()
   
   EndMode3D();
   
-  EndDrawing();
+  EndDrawing();*/
 }
 
 void GameController::Restart()

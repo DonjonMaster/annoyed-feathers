@@ -8,8 +8,8 @@ CubeBlock::CubeBlock(float _half_size, cyclone::Vector3 _pos) :
 
 void CubeBlock::ConfigurePhysics()
 {
-  m_body_.setMass(1.5);
-  m_box.body = &m_body_;
-  m_body_.setCanSleep(true);
-  m_body_.setAwake(false);
+  m_body.setMass(1.5);
+  m_box.body = &m_body;
+  m_body.setCanSleep(true);
+  m_body.setAwake(false);
 }
