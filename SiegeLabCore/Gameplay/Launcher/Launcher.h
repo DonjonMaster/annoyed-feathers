@@ -3,6 +3,8 @@
 #include "SiegeLabCore/Gameplay/Game/Projectiles/StandardProjectile.h"
 #include "SiegeLabCore/Gameplay/Input/InputController.h"
 
+class SceneObjects;
+
 class Launcher
 {
 public:

@@ -1,5 +1,12 @@
 ﻿#include "SceneObjects.h"
 
+#include "SiegeLabCore/Gameplay/Game/GameController.h"
+
+PhysicsWorld& SceneObjects::CurrentPhysicsWorld()
+{
+  return GameController::GetInstance()->GetPhysicsWorld();
+}
+
 GameEntity* SceneObjects::Get(const EntityId _id)
 {
   return m_pool.Get(_id);
