@@ -14,12 +14,13 @@ namespace FSM
     template<typename StateType>
     StateType* CreateState();
     
-    void Init(State* _inital_state, ContextType& _context);
-    void Update(ContextType& _context);
+    void Init(State* _initial_state, ContextType& _context);
+    void Update(ContextType& _context, float _dt);
+    void Render(ContextType& _context);
     
   private:
     std::vector<State*> m_states;
-    State* m_currentState = nullptr;
+    State* m_current_state = nullptr;
   };
 }
 

@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "SiegeLabCore/Gameplay/Launcher/Launcher.h"
 #include "SiegeLabCore/Gameplay/Input/InputController.h"
+#include "SiegeLabCore/Gameplay/Launcher/Launcher.h"
 #include "State Machine/GameContext.h"
 #include "State Machine/StateMachine.h"
 

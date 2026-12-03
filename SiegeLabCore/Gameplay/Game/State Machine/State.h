@@ -14,7 +14,8 @@ namespace FSM
     virtual ~State() = default;
 
     virtual void Enter(ContextType& _context) {}
-    virtual void Execute(ContextType& _context) {} // Update
+    virtual void Execute(ContextType& _context, const float _dt) {} // Update
+    virtual void Render(ContextType& _context) {}
     virtual void Exit(ContextType& _context) {}
 
     void AddTransition(Condition _condition, _State* _newState);

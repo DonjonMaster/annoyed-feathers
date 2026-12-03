@@ -31,12 +31,6 @@ void GameController::Init()
     playing_state
   );
   
-  playing_state->AddTransition(
-    [&](GameContext _context)
-    { return !m_context.m_scene_objects.Get(EntityId(7, 0)); },
-    game_over_state
-  );
-  
   game_over_state->AddTransition(
     [&](GameContext _context)
     { return m_context.m_input_snapshot.IsDown(InputButton::kFire); },
@@ -44,18 +38,6 @@ void GameController::Init()
   );
   
   m_state_machine->Init(start_state, m_context);
-  
-  /*
-  m_context.m_camera_manager.SetActive(&m_orbit_camera);
-  cyclone::CollisionPlane ground;
-  ground.direction = cyclone::Vector3(0, 1, 0);
-  ground.offset = 0;
-  m_physics_world.RegisterPlane(ground);
-  
-  m_scene_objects.CreateEntity<PillarBlock>(cyclone::Vector3(5, 1.5, 0));
-  m_scene_objects.CreateEntity<CubeBlock>(0.5, cyclone::Vector3{5, 3.5, 0});
-  m_scene_objects.CreateEntity<CageBlock>(cyclone::Vector3{8, 0.35, 0});
-  */
 }
 
 void GameController::Destroy()
@@ -88,64 +70,23 @@ void GameController::Run()
 
 void GameController::ProcessInput()
 {
+  const InputBitset pending = m_context.m_input_snapshot.pressed_buttons;
   m_context.m_input_snapshot = m_context.m_input_controller.Capture();
+  m_context.m_input_snapshot.pressed_buttons |= pending;
 }
 
 void GameController::FixedTick(const float _dt)
 {
-  m_context.m_dt = _dt;
-  m_state_machine->Update(m_context);
-  
-  /*
-  m_physics_world.Step(_dt);
-  m_orbit_camera.Update(m_input_snapshot, _dt);
-  
-  m_launcher.Aim(m_input_snapshot);
-  m_shot_settings = m_launcher.GetShotSettings();
-  m_launcher.TryFire(m_input_snapshot, m_shot_settings, m_scene_objects);
-  m_shot_prediction = m_trajectory_predictor.PredictUntilFirstContact(m_shot_settings);
-  
-  m_scene_objects.FlushRemovals();
-  */
+  m_state_machine->Update(m_context, _dt);
+  m_context.m_input_snapshot.pressed_buttons.reset();
 }
 
 void GameController::Render()
 {
   BeginDrawing();
-  ClearBackground(Color(105, 206, 235));
+  ClearBackground(BLACK);
+  m_state_machine->Render(m_context);
   EndDrawing();
-  
-  /*BeginDrawing();
-  
-  ClearBackground(Color(105, 206, 235));
-  
-  BeginMode3D(m_orbit_camera);
-  
-  DrawPlane(Vector3(), Vector2(8000, 8000), DARKGREEN);
-  
-  m_scene_objects.Draw();
-
-  // Draw launcher with its shot settings
-  const cyclone::Vector3 o = m_shot_settings.origin;
-  
-  DrawCylinderEx(
-    Vector3(0, 0.25, 0), Vector3(o.x, o.y, o.z),
-    0.35f, 0.4f, 24, BLACK);
-  
-  if (m_shot_prediction.positions.size() > 1)
-  {
-    for (int i = 0; i < m_shot_prediction.positions.size() - 2; ++i)
-    {
-      cyclone::Vector3 s = m_shot_prediction.positions[i];
-      cyclone::Vector3 e = m_shot_prediction.positions[i + 1];
-      DrawLine3D(Vector3(s.x, s.y, s.z), Vector3(e.x, e.y, e.z), RED);
-    }
-  }
-  
-  
-  EndMode3D();
-  
-  EndDrawing();*/
 }
 
 void GameController::Restart()

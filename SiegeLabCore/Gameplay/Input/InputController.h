@@ -51,7 +51,6 @@ struct InputSnapshot
     return pressed_buttons.test(static_cast<std::size_t>(_button));
   }
   
-  
 };
 
 class InputController

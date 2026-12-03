@@ -10,7 +10,6 @@ class GameContext
 public:
   GameContext() : m_trajectory_predictor(m_physics_world) {}
   
-  float m_dt = 0.0f;
   InputSnapshot m_input_snapshot;
   InputController m_input_controller;
   

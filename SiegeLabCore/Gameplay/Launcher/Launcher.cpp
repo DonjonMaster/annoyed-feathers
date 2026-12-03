@@ -1,6 +1,7 @@
 ﻿#include "Launcher.h"
 
 #include <algorithm>
+#include <iostream>
 
 #include <raymath.h>
 
@@ -63,7 +64,6 @@ void Launcher::TryFire(const InputSnapshot& _input_snapshot,
     if (const auto projectile = dynamic_cast<Projectile*>(entity))
     {
       projectile->Fire(_shot_settings);
-      ++m_current_fire_count; 
     }
   }
 }

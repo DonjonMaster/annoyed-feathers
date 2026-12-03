@@ -31,7 +31,5 @@ private:
   ProjectilePhysicsSettings m_physics_settings = 
     StandardProjectile().GetPhysicsSettings();
   
-  int m_current_fire_count = 0;
-  int m_max_fire_count = 5;
   EntityId m_active_id;
 };

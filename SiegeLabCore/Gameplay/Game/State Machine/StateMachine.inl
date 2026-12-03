@@ -11,23 +11,29 @@ StateType* FSM::StateMachine<ContextType>::CreateState()
 }
 
 template<typename ContextType>
-void FSM::StateMachine<ContextType>::Init(State* _initialState, ContextType& _context)
+void FSM::StateMachine<ContextType>::Init(State* _initial_state, ContextType& _context)
 {
-  m_currentState = _initialState;
-  m_currentState->Enter(_context);
+  m_current_state = _initial_state;
+  m_current_state->Enter(_context);
 }
 
 template<typename ContextType>
-void FSM::StateMachine<ContextType>::Update(ContextType& _context)
+void FSM::StateMachine<ContextType>::Update(ContextType& _context, const float _dt)
 {
-  m_currentState->Execute(_context);
+  m_current_state->Execute(_context, _dt);
 
-  auto next = m_currentState->TryGetNext(_context);
+  auto next = m_current_state->TryGetNext(_context);
 
   if (next)
   {
-    m_currentState->Exit(_context);
-    m_currentState = next;
-    m_currentState->Enter(_context);
+    m_current_state->Exit(_context);
+    m_current_state = next;
+    m_current_state->Enter(_context);
   }
+}
+
+template <typename ContextType>
+void FSM::StateMachine<ContextType>::Render(ContextType& _context)
+{
+  m_current_state->Render(_context);
 }
