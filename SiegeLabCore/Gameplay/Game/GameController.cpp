@@ -19,10 +19,11 @@ GameController::GameController() : m_context(GameContext())
 
 void GameController::Init()
 {
-  const auto start_state = m_state_machine.CreateState<StartState>();
-  const auto playing_state = m_state_machine.CreateState<PlayingState>();
-  const auto game_over_state = m_state_machine.CreateState<GameOverState>();
-  m_state_machine.Init(start_state, m_context);
+  m_state_machine = new FSM::StateMachine<GameContext>;
+  
+  StartState* start_state = m_state_machine->CreateState<StartState>();
+  PlayingState* playing_state = m_state_machine->CreateState<PlayingState>();
+  GameOverState* game_over_state = m_state_machine->CreateState<GameOverState>();
   
   start_state->AddTransition(
     [&](GameContext _context)
@@ -42,6 +43,8 @@ void GameController::Init()
     start_state
   );
   
+  m_state_machine->Init(start_state, m_context);
+  
   /*
   m_context.m_camera_manager.SetActive(&m_orbit_camera);
   cyclone::CollisionPlane ground;
@@ -57,6 +60,7 @@ void GameController::Init()
 
 void GameController::Destroy()
 {
+  delete m_state_machine;
 }
 
 void GameController::Run()
@@ -90,7 +94,7 @@ void GameController::ProcessInput()
 void GameController::FixedTick(const float _dt)
 {
   m_context.m_dt = _dt;
-  m_state_machine.Update(m_context);
+  m_state_machine->Update(m_context);
   
   /*
   m_physics_world.Step(_dt);

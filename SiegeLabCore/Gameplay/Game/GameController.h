@@ -12,6 +12,7 @@ public:
   
   void Init();
   void Run();
+  void Destroy();
 
   // Get the controller instance of the game
   static GameController* GetInstance()
@@ -34,7 +35,6 @@ public:
   }
   
 private:
-  void Destroy();
   void ProcessInput();
   void FixedTick(float _dt);
   void Render();
@@ -42,5 +42,5 @@ private:
   
   static GameController* m_instance;
   GameContext m_context;
-  FSM::StateMachine<GameContext> m_state_machine;
+  FSM::StateMachine<GameContext>* m_state_machine;
 };

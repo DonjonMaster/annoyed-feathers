@@ -7,7 +7,7 @@ void FSM::State<ContextType>::AddTransition(Condition _condition, _State* _newSt
 }
 
 template<typename ContextType>
-FSM::State<ContextType>::_State* FSM::State<ContextType>::TryGetNext(ContextType _context)
+FSM::State<ContextType>::_State* FSM::State<ContextType>::TryGetNext(ContextType& _context)
 {
   for (auto& transition : m_transitions)
   {

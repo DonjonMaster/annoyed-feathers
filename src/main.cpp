@@ -12,7 +12,9 @@ int main()
   cyclone::setSleepEpsilon(0.8);
   
   GameController* game_controller = GameController::GetInstance();
+  game_controller->Init();
   game_controller->Run();
+  game_controller->Destroy();
   
   CloseWindow();
   return 0;

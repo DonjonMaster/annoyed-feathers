@@ -11,14 +11,14 @@ StateType* FSM::StateMachine<ContextType>::CreateState()
 }
 
 template<typename ContextType>
-void FSM::StateMachine<ContextType>::Init(State* _initialState, ContextType _context)
+void FSM::StateMachine<ContextType>::Init(State* _initialState, ContextType& _context)
 {
   m_currentState = _initialState;
   m_currentState->Enter(_context);
 }
 
 template<typename ContextType>
-void FSM::StateMachine<ContextType>::Update(ContextType _context)
+void FSM::StateMachine<ContextType>::Update(ContextType& _context)
 {
   m_currentState->Execute(_context);
 
