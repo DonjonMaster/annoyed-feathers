@@ -1,5 +1,6 @@
 ﻿#include "OrbitCamera.h"
 
+#include <algorithm>
 #include <cmath>
 
 void OrbitCamera::Update(const InputSnapshot& _input, float _dt)
@@ -19,6 +20,11 @@ void OrbitCamera::Update(const InputSnapshot& _input, float _dt)
   {
     m_yaw -= _input.mouse_delta.x;
     m_pitch += _input.mouse_delta.y;
+  }
+  
+  if (_input.wheel_delta != 0)
+  {
+    m_radius = std::clamp(m_radius - _input.wheel_delta, 8.f, 20.f);
   }
   
   UpdateCamera3D();

@@ -10,5 +10,5 @@ public:
   void Draw() override;
 
 protected:
-  cyclone::CollisionBox m_box_;
+  cyclone::CollisionBox m_box;
 };

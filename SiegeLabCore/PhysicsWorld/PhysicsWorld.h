@@ -58,7 +58,7 @@ private:
   unsigned lastContactCount_ = 0;
   std::uint64_t stepIndex_ = 0;
   float friction_ = 0.8f;
-  float restitution_ = 0.2f;
+  float restitution_ = 0.0f;
   CollisionEventGenerator eventGenerator_;
   CollisionEventDispatcher eventDispatcher_;
 
@@ -66,5 +66,5 @@ private:
   static const unsigned MaxContacts = 1024;
   
   std::array<cyclone::Contact, MaxContacts> contactBuffer_{};
-  cyclone::ContactResolver resolver_ = cyclone::ContactResolver(8);
+  cyclone::ContactResolver resolver_ = cyclone::ContactResolver(4u);
 };

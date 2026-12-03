@@ -35,8 +35,14 @@ CageBlock::~CageBlock()
 void CageBlock::ConfigurePhysics()
 {
   m_body_.setInverseMass(0.0);
-  m_box_.halfSize = cyclone::Vector3(0.35, 0.35, 0.35);
-  m_box_.body = &m_body_;
+  
+  cyclone::Matrix3 inverse_inertia_tensor;
+  for (unsigned i = 0; i < 9; ++i)
+    inverse_inertia_tensor.data[i] = 0;
+  m_body_.setInverseInertiaTensor(inverse_inertia_tensor);
+  
+  m_box.halfSize = cyclone::Vector3(0.35, 0.35, 0.35);
+  m_box.body = &m_body_;
   m_body_.setCanSleep(true);
   m_body_.setAwake(true);
 }
@@ -46,7 +52,7 @@ void CageBlock::RegisterPhysics(PhysicsWorld& _world)
   Block::RegisterPhysics(_world);
   
   m_listener.m_cage_block_id = m_id_;
-  _world.RegisterBox(m_id_, m_body_, m_box_);
+  _world.RegisterBox(m_id_, m_body_, m_box);
   m_listener_token = _world.GetEventDispatcher().Subscribe(m_listener);
 }
 

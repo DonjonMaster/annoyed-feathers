@@ -69,13 +69,14 @@ void GameController::ProcessInput()
 void GameController::FixedTick(const float _dt)
 {
   m_physics_world.Step(_dt);
-  m_scene_objects.FlushRemovals();
   m_orbit_camera.Update(m_input_snapshot, _dt);
   
   m_launcher.Aim(m_input_snapshot);
   m_shot_settings = m_launcher.GetShotSettings();
   m_launcher.TryFire(m_input_snapshot, m_shot_settings, m_scene_objects);
   m_shot_prediction = m_trajectory_predictor.PredictUntilFirstContact(m_shot_settings);
+  
+  m_scene_objects.FlushRemovals();
 }
 
 void GameController::Render()

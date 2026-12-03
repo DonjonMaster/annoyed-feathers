@@ -1,5 +1,7 @@
 ﻿#include "InputController.h"
 
+#include <iostream>
+
 InputSnapshot InputController::Capture()
 {
   InputSnapshot input;

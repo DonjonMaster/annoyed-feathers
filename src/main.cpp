@@ -5,7 +5,7 @@
 
 int main()
 {
-  SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
+  SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
   InitWindow(1600, 900, "Annoyed Feathers");
   SearchAndSetResourceDir("resources");
   

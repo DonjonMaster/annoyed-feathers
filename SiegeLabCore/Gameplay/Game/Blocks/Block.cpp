@@ -8,6 +8,7 @@
 
 Block::Block(const cyclone::Vector3& _pos)
 {
+  m_box.body = &m_body_;
   m_body_.setPosition(_pos);
 }
 
@@ -16,20 +17,21 @@ void Block::RegisterPhysics(PhysicsWorld& _world)
   m_body_.setDamping(0.98, 0.85);
   m_body_.setAcceleration({0, -9.81, 0});
   
-  // Inertia
-  cyclone::Matrix3 inertiaTensor;
-  inertiaTensor.setBlockInertiaTensor(m_box_.halfSize, m_body_.getMass());
-  m_body_.setInertiaTensor(inertiaTensor);
+  // Inertia only apply if InverseMass is above 0
+  if (m_body_.getInverseMass() > 0)
+  {
+    cyclone::Matrix3 inertiaTensor;
+    inertiaTensor.setBlockInertiaTensor(m_box.halfSize, m_body_.getMass());
+    m_body_.setInertiaTensor(inertiaTensor);
+  }
   
-  m_box_.body = &m_body_;
-  
-  _world.RegisterBox(m_id_, m_body_, m_box_);
+  _world.RegisterBox(m_id_, m_body_, m_box);
 }
 
 void Block::Draw()
 {
   const auto p = m_body_.getPosition();
-  const auto s = m_box_.halfSize;
+  const auto s = m_box.halfSize;
   const auto q = m_body_.getOrientation();
 
   const float x = static_cast<float>(q.i);
